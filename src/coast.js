@@ -16,13 +16,6 @@ try {
   theme(false)
 }
 on('theme', () => theme(!root.classList.contains('light')))
-on(
-  'scene',
-  () =>
-    ($('#scene').textContent = $('figure').classList.toggle('night')
-      ? 'Sunset view'
-      : 'Night view ☾'),
-)
 const clock = new Intl.DateTimeFormat('en-GB', {
   timeZone: 'Asia/Kolkata',
   hour: '2-digit',
@@ -33,14 +26,26 @@ function tick() {
 }
 tick()
 setInterval(tick, 15000)
+const navItems = [...document.querySelectorAll('.links a')]
 function progress() {
+  const active =
+    innerHeight + scrollY >= root.scrollHeight - 3
+      ? $('#contact')
+      : [...document.querySelectorAll('main section')]
+          .reverse()
+          .find((s) => s.getBoundingClientRect().top < innerHeight * 0.34)
+  for (const link of navItems) {
+    if (link.hash === '#' + active?.id)
+      link.setAttribute('aria-current', 'location')
+    else link.removeAttribute('aria-current')
+  }
   $('progress').value =
     (100 * scrollY) / Math.max(1, root.scrollHeight - innerHeight)
 }
 addEventListener('scroll', progress, { passive: true })
 new ResizeObserver(progress).observe(document.body)
 
-// Deterministic water reflections and project line art
+// Project line art
 function draw(id, d, color, width) {
   const path = document.createElementNS('http://www.w3.org/2000/svg', 'path')
   for (const [key, value] of Object.entries({
@@ -51,15 +56,6 @@ function draw(id, d, color, width) {
   }))
     path.setAttribute(key, value)
   $('#' + id).append(path)
-}
-for (let i = 0; i < 170; i++) {
-  const x = (i * 137.51) % 540
-  draw(
-    'ripples',
-    `M${x} ${367 + ((i * 47) % 171)}h${8 + (i % 44)}`,
-    x > 285 && x < 390 ? '#ffe397aa' : '#32223f70',
-    1 + (i % 3),
-  )
 }
 for (let i = -16; i <= 16; i++) {
   draw(
@@ -120,8 +116,9 @@ const links = {
   Zertainity: 'zertainity',
   AuraTune: 'auratune',
   About: 'about',
-  Milestones: 'experience',
-  'Services and skills': 'services',
+  Experience: 'experience',
+  Solutions: 'services',
+  Skills: 'skills',
   'GitHub repositories': 'github',
   Contact: 'contact',
 }
@@ -263,12 +260,35 @@ const tracker = new IntersectionObserver(
     for (const entry of entries) {
       if (entry.isIntersecting) visited.add(entry.target.id)
     }
+    const level = 1 + Math.floor(visited.size / 2)
+    $('#level').textContent = '⚡ LV ' + level
     $('#visited').textContent =
-      visited.size === sections.length
+      visited.size * 100 +
+      ' XP · ' +
+      (visited.size === sections.length
         ? 'All sections explored'
-        : visited.size + ' of ' + sections.length + ' sections explored'
+        : visited.size + ' of ' + sections.length + ' sections explored')
   },
   { rootMargin: '-80px 0px -100px' },
 )
 sections.forEach((section) => tracker.observe(section))
 if (/Mac|iPhone|iPad/.test(navigator.platform)) $('kbd').textContent = '⌘ K'
+
+on('level', openMenu)
+const profile = $('#readout').innerHTML
+const views = {
+  whoami: profile,
+  stack:
+    '<code>web</code> React + TypeScript<br><code>data</code> Supabase<br><code>scripts</code> Python + n8n<br><code>cloud</code> Workers + Vercel',
+  projects:
+    '<a href="#zertainity">01 / Zertainity →</a><br>Career guidance<br><a href="#auratune">02 / AuraTune →</a><br>Focus sessions',
+}
+const tabs = document.querySelectorAll('.tabs button')
+for (const tab of tabs)
+  tab.onclick = () => {
+    for (const item of tabs)
+      item.setAttribute('aria-pressed', String(item === tab))
+    const key = tab.textContent.trim()
+    $('#command').textContent = key
+    $('#readout').innerHTML = views[key]
+  }
