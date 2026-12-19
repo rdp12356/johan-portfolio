@@ -1,0 +1,274 @@
+const $ = (selector) => document.querySelector(selector)
+const root = document.documentElement
+const on = (id, fn) => $('#' + id).addEventListener('click', fn)
+function theme(light) {
+  root.classList.toggle('light', light)
+  $('#theme').textContent = light ? '☾' : '☼'
+  try {
+    localStorage.setItem('johan-portfolio-theme', light ? 'light' : 'dark')
+  } catch {
+    /* private mode */
+  }
+}
+try {
+  theme(localStorage.getItem('johan-portfolio-theme') === 'light')
+} catch {
+  theme(false)
+}
+on('theme', () => theme(!root.classList.contains('light')))
+on(
+  'scene',
+  () =>
+    ($('#scene').textContent = $('figure').classList.toggle('night')
+      ? 'Sunset view'
+      : 'Night view ☾'),
+)
+const clock = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'Asia/Kolkata',
+  hour: '2-digit',
+  minute: '2-digit',
+})
+function tick() {
+  $('time').textContent = clock.format(new Date()) + ' IST'
+}
+tick()
+setInterval(tick, 15000)
+function progress() {
+  $('progress').value =
+    (100 * scrollY) / Math.max(1, root.scrollHeight - innerHeight)
+}
+addEventListener('scroll', progress, { passive: true })
+new ResizeObserver(progress).observe(document.body)
+
+// Deterministic water reflections and project line art
+function draw(id, d, color, width) {
+  const path = document.createElementNS('http://www.w3.org/2000/svg', 'path')
+  for (const [key, value] of Object.entries({
+    d,
+    stroke: color,
+    'stroke-width': width,
+    fill: 'none',
+  }))
+    path.setAttribute(key, value)
+  $('#' + id).append(path)
+}
+for (let i = 0; i < 170; i++) {
+  const x = (i * 137.51) % 540
+  draw(
+    'ripples',
+    `M${x} ${367 + ((i * 47) % 171)}h${8 + (i % 44)}`,
+    x > 285 && x < 390 ? '#ffe397aa' : '#32223f70',
+    1 + (i % 3),
+  )
+}
+for (let i = -16; i <= 16; i++) {
+  draw(
+    'paths',
+    `M0 ${90 + i * 2}C170 ${-12 + i * 4} 170 ${195 + i * 3} 400 ${90 + i * 6}`,
+    '#a3f6c5',
+    1.2,
+  )
+  draw('waves', `M0 90Q70 ${90 + i * 6} 130 90T260 90T400 90`, '#ebb8ff', 1)
+}
+$('#interest').onchange = (e) =>
+  ($('#path').textContent = [
+    'Compare BCA and computer science. Try building a one-page expense tracker.',
+    'Compare BBA and BCom. Try calculating the break-even point for a school stall.',
+    'Compare statistics and data science. Try plotting monthly spending in Python.',
+  ][e.target.selectedIndex])
+let remaining = 300,
+  deadline,
+  interval
+function updateTimer() {
+  if (interval)
+    remaining = Math.max(0, Math.ceil((deadline - Date.now()) / 1000))
+  $('#timer').textContent = remaining
+    ? [Math.floor(remaining / 60), remaining % 60]
+        .map((n) => String(n).padStart(2, '0'))
+        .join(':')
+    : 'Session complete'
+  if (!remaining) stop()
+}
+function stop() {
+  clearInterval(interval)
+  interval = null
+  $('#start').textContent = remaining ? 'Start' : 'Restart'
+}
+function reset() {
+  remaining = Number($('#minutes').value) * 60
+  stop()
+  updateTimer()
+}
+on('reset', reset)
+$('#minutes').onchange = reset
+on('start', () => {
+  if (interval) {
+    updateTimer()
+    stop()
+    return
+  }
+  if (!remaining) reset()
+  deadline = Date.now() + remaining * 1000
+  interval = setInterval(updateTimer, 250)
+  $('#start').textContent = 'Pause'
+})
+const dialog = $('dialog'),
+  search = $('dialog input')
+const links = {
+  Home: 'home',
+  Projects: 'projects',
+  Zertainity: 'zertainity',
+  AuraTune: 'auratune',
+  About: 'about',
+  Milestones: 'experience',
+  'Services and skills': 'services',
+  'GitHub repositories': 'github',
+  Contact: 'contact',
+}
+function renderMenu() {
+  const results = $('#results')
+  results.replaceChildren()
+  for (const [name, id] of Object.entries(links)) {
+    if (
+      !(name + ' ' + id)
+        .toLowerCase()
+        .includes(search.value.trim().toLowerCase())
+    )
+      continue
+    const a = document.createElement('a')
+    a.href = '#' + id
+    a.textContent = name
+    a.onclick = () => {
+      dialog.close()
+      if (['AuraTune', 'Zertainity'].includes(name))
+        $('#' + id + ' details').open = true
+    }
+    results.append(a)
+  }
+  if (!results.childElementCount) results.textContent = 'No matching sections'
+}
+function openMenu() {
+  search.value = ''
+  renderMenu()
+  dialog.showModal()
+  search.focus()
+}
+on('menu', openMenu)
+on('close', () => dialog.close())
+search.oninput = renderMenu
+search.onkeydown = (e) => {
+  if (e.key === 'Enter') $('#results a')?.click()
+}
+addEventListener('keydown', (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+    e.preventDefault()
+    if (dialog.open) dialog.close()
+    else openMenu()
+  }
+})
+on('print', () => window.print())
+on('copy', async () => {
+  try {
+    await navigator.clipboard.writeText($('#email').textContent)
+    $('#copy').textContent = 'Copied'
+  } catch {
+    getSelection().selectAllChildren($('#email'))
+    $('#copy').textContent = 'Select and copy'
+  }
+})
+$('form').onsubmit = (e) => {
+  e.preventDefault()
+  const data = new FormData(e.currentTarget)
+  location.href =
+    $('#email').href +
+    '?subject=' +
+    encodeURIComponent('Portfolio enquiry from ' + data.get('name')) +
+    '&body=' +
+    encodeURIComponent(data.get('message') + '\n\n' + data.get('email'))
+}
+const query = $('#github input'),
+  language = $('#language')
+let repos = [],
+  limit = 6
+function display() {
+  const matches = repos.filter(
+    (r) =>
+      (!language.value || r.language === language.value) &&
+      r.name.toLowerCase().includes(query.value.trim().toLowerCase()),
+  )
+  $('#repos').replaceChildren()
+  $('#status').textContent = matches.length + ' matching repositories'
+  $('#more').hidden = matches.length <= limit
+  for (const repo of matches.slice(0, limit)) {
+    const a = document.createElement('a'),
+      meta = document.createElement('span')
+    a.href = 'https://github.com/rdp12356/' + encodeURIComponent(repo.name)
+    a.textContent = repo.name
+    meta.textContent =
+      (repo.language || 'Other') + ' · ★ ' + repo.stargazers_count
+    a.append(meta)
+    $('#repos').append(a)
+  }
+}
+query.oninput = language.onchange = () => {
+  limit = 6
+  display()
+}
+on('more', () => {
+  limit += 6
+  display()
+})
+async function load() {
+  $('#retry').hidden = true
+  $('#status').textContent = 'Loading public repositories…'
+  try {
+    const res = await fetch(
+      'https://api.github.com/users/rdp12356/repos?per_page=100&sort=updated',
+      { signal: AbortSignal.timeout(6500) },
+    )
+    if (!res.ok) throw Error()
+    const data = await res.json()
+    if (!Array.isArray(data) || data.some((r) => typeof r?.name !== 'string'))
+      throw Error()
+    repos = data
+    for (const lang of [
+      ...new Set(repos.map((r) => r.language).filter(Boolean)),
+    ].sort())
+      language.add(new Option(lang, lang))
+    query.disabled = language.disabled = false
+    display()
+  } catch {
+    $('#status').textContent =
+      'GitHub is unavailable. You can still open my profile below.'
+    $('#retry').hidden = false
+  }
+}
+query.disabled = language.disabled = true
+on('retry', load)
+const observer = new IntersectionObserver(
+  (entries) => {
+    if (entries[0].isIntersecting) {
+      observer.disconnect()
+      load()
+    }
+  },
+  { rootMargin: '500px' },
+)
+observer.observe($('#github'))
+
+const sections = document.querySelectorAll('main section')
+const visited = new Set()
+const tracker = new IntersectionObserver(
+  (entries) => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) visited.add(entry.target.id)
+    }
+    $('#visited').textContent =
+      visited.size === sections.length
+        ? 'All sections explored'
+        : visited.size + ' of ' + sections.length + ' sections explored'
+  },
+  { rootMargin: '-80px 0px -100px' },
+)
+sections.forEach((section) => tracker.observe(section))
+if (/Mac|iPhone|iPad/.test(navigator.platform)) $('kbd').textContent = '⌘ K'

@@ -6,51 +6,379 @@
     <link rel="apple-touch-icon" href="/favicon.png" />
     <meta name="theme-color" content="#000000" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://apis.google.com https://vercel.live https://*.vercel.app; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https:; frame-src 'self' https:;" />
-    
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://apis.google.com https://vercel.live https://*.vercel.app; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https:; frame-src 'self' https:;"
+    />
+
     <title>Johan Manoj | AI Automation Developer & Cloud Systems Builder</title>
-    
-    <link rel="canonical" href="https://johanmanoj.me/" />
+
+    <link rel="canonical" href="https://www.johanmanoj.me/" />
     <meta name="robots" content="index, follow" />
-    <meta name="description" content="Johan Manoj - 17-year-old AI Automation Developer and Cloud Systems Builder. Specialized in AI tools, automated workflows, and high-performance cloud architectures." />
-    <meta name="keywords" content="Johan Manoj, AI Developer, Automation Engineer, Cloud Systems, Kochi Developer, Young Builder, AI Tools, Python, React, n8n, Cloud Automation" />
+    <meta
+      name="description"
+      content="Johan Manoj - AI Automation Developer and Cloud Systems Builder. Specialized in AI tools, automated workflows, and high-performance cloud architectures."
+    />
+    <meta
+      name="keywords"
+      content="Johan Manoj, AI Developer, Automation Engineer, Cloud Systems, Kochi Developer, Young Builder, AI Tools, Python, React, n8n, Cloud Automation"
+    />
     <meta name="author" content="Johan Manoj" />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://johanmanoj.me/" />
-    <meta property="og:title" content="Johan Manoj | AI Automation Developer & Builder" />
-    <meta property="og:description" content="Explore Zertainity, AuraTune and other work by Johan Manoj, a student developer in Kochi." />
-    <meta property="og:image" content="https://johanmanoj.me/favicon.png" />
+    <meta property="og:url" content="https://www.johanmanoj.me/" />
+    <meta
+      property="og:title"
+      content="Johan Manoj | AI Automation Developer & Builder"
+    />
+    <meta
+      property="og:description"
+      content="Explore Zertainity, AuraTune and other work by Johan Manoj, a student developer in Kochi."
+    />
+    <meta property="og:image" content="https://www.johanmanoj.me/favicon.png" />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary" />
-    <meta name="twitter:url" content="https://johanmanoj.me/" />
-    <meta name="twitter:title" content="Johan Manoj | AI Automation Developer & Builder" />
-    <meta name="twitter:description" content="Explore Zertainity, AuraTune and other work by Johan Manoj, a student developer in Kochi." />
-    <meta name="twitter:image" content="https://johanmanoj.me/favicon.png" />
+    <meta name="twitter:url" content="https://www.johanmanoj.me/" />
+    <meta
+      name="twitter:title"
+      content="Johan Manoj | AI Automation Developer & Builder"
+    />
+    <meta
+      name="twitter:description"
+      content="Explore Zertainity, AuraTune and other work by Johan Manoj, a student developer in Kochi."
+    />
+    <meta
+      name="twitter:image"
+      content="https://www.johanmanoj.me/favicon.png"
+    />
 
     <!-- Structured Data (JSON-LD) -->
     <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Johan Manoj",
-      "url": "https://johanmanoj.me",
-      "jobTitle": "AI Automation Developer",
-      "knowsAbout": ["Artificial Intelligence", "Automation", "Cloud Computing", "Software Development"],
-      "description": "17-year-old developer from Kochi specializing in AI tools and automated systems.",
-      "sameAs": [
-        "https://github.com/rdp12356",
-        "https://linkedin.com/in/johanmanoj2009"
-      ]
-    }
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Johan Manoj",
+        "url": "https://www.johanmanoj.me",
+        "jobTitle": "AI Automation Developer",
+        "knowsAbout": [
+          "Artificial Intelligence",
+          "Automation",
+          "Cloud Computing",
+          "Software Development"
+        ],
+        "description": "Student developer from Kochi specializing in AI tools and automated systems.",
+        "sameAs": [
+          "https://github.com/rdp12356",
+          "https://linkedin.com/in/johanmanoj2009"
+        ]
+      }
     </script>
 
-
+    <link rel="stylesheet" href="/src/coast.css" />
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <a class="skip" href="#projects">Skip to projects</a>
+    <header>
+      <nav>
+        <a class="brand" href="#home"><b>JM</b> Johan Manoj</a>
+        <div class="links">
+          <a href="#projects">Work</a><a href="#about">About</a
+          ><a href="#github">GitHub</a><a href="#contact">Contact</a>
+        </div>
+        <button id="theme" aria-label="Toggle theme">☼</button>
+        <button id="menu" aria-haspopup="dialog">Menu <kbd>Ctrl K</kbd></button>
+      </nav>
+      <progress aria-label="Page progress" value="0" max="100"></progress>
+    </header>
+    <main>
+      <section id="home">
+        <div class="intro">
+          <small><i></i> Kochi, India &nbsp; / &nbsp; <time>IST</time></small>
+          <h1>Johan <br />Manoj<span>.</span></h1>
+          <p>
+            I’m a commerce student who builds web apps and AI tools. Right now
+            I’m helping students like me decide what to study next.
+          </p>
+          <div class="actions">
+            <a class="primary" href="#projects">Explore work ↓</a
+            ><a href="#contact">Get in touch →</a>
+          </div>
+        </div>
+        <figure>
+          <svg
+            viewBox="0 0 540 540"
+            role="img"
+            aria-label="Illustration of the Chinese fishing nets on the Kochi waterfront at sunset"
+          >
+            <defs>
+              <linearGradient id="sky" x2="0" y2="1">
+                <stop stop-color="#242247" />
+                <stop offset=".42" stop-color="#bb5867" />
+                <stop offset=".73" stop-color="#ffab65" />
+                <stop offset="1" stop-color="#ffda89" />
+              </linearGradient>
+              <linearGradient id="sea" x2="0" y2="1">
+                <stop stop-color="#f98158" />
+                <stop offset=".4" stop-color="#873d56" />
+                <stop offset="1" stop-color="#171933" />
+              </linearGradient>
+              <filter id="paper">
+                <feTurbulence
+                  baseFrequency=".63"
+                  numOctaves="3"
+                  stitchTiles="stitch"
+                />
+              </filter>
+              <g id="net" stroke="#16172a" fill="none">
+                <path
+                  stroke-width="8"
+                  d="M38 362L112 171L145 362M71 362L115 209L172 362M12 352H198M30 352V390M83 352V386M157 352V390"
+                />
+                <path
+                  stroke-width="5"
+                  d="M-12 308L125 248L332 312M125 248L262 325"
+                />
+                <path
+                  stroke-width="1.6"
+                  d="M-8 308L112 171L332 312L317 373M112 171L262 325L258 373M112 171L124 248M-2 305Q144 299 332 312M29 291V332M51 281V326M77 267V316M38 333L148 269M68 288L167 342M36 351L162 386M160 351L35 384"
+                />
+                <path
+                  fill="#16172a"
+                  d="M20 331h17v12H20zM43 323h16v13H43zM70 314h14v12H70z"
+                />
+                <path
+                  fill="#18182e"
+                  opacity=".48"
+                  d="M262 325Q292 329 332 312L317 373Q275 387 258 373Z"
+                />
+              </g>
+            </defs>
+            <rect width="540" height="540" fill="url(#sky)" />
+            <circle cx="355" cy="264" r="99" fill="#ffe49c" />
+            <g stroke="#ffd8ac" opacity=".55">
+              <path
+                d="M210 227h151m22 0h130M22 150h233m-140 8h169M335 292h205M244 302h188"
+              />
+            </g>
+            <path
+              fill="#60334c"
+              d="M0 339Q47 316 98 331T202 336Q250 321 318 340T466 323L540 318V380H0Z"
+            />
+            <path
+              fill="#312039"
+              d="M0 345L149 348L226 340L283 352L367 343L420 345L432 336L449 343L482 331L496 333L540 323V373H0Z"
+            />
+            <path d="M0 365H540V540H0Z" fill="url(#sea)" />
+            <g id="ripples"></g>
+            <g fill="none" stroke="#24182e" stroke-width="2.5">
+              <path
+                d="M299 124q9 -4 18 4q5 -10 18 -10M357 102q7 -1 11 5q3 -7 11 -7M324 156q7 -2 12 4q6 -8 13 -7"
+              />
+            </g>
+            <use href="#net" transform="translate(540 218) scale(-.41 .41)" />
+            <use href="#net" />
+            <path
+              fill="#101326"
+              d="M0 348H216V361H0ZM345 411Q394 419 452 407L435 422H364ZM0 471L65 484L88 500L138 504L190 540H0Z"
+            />
+            <path
+              stroke="#101326"
+              stroke-width="3"
+              d="M395 413V377L432 414M395 378L370 414"
+            />
+            <rect width="540" height="540" filter="url(#paper)" opacity=".12" />
+          </svg>
+          <figcaption>
+            <small>01 / Fort Kochi</small
+            ><button id="scene">Night view ☾</button>
+          </figcaption>
+        </figure>
+      </section>
+      <section id="projects">
+        <small>01 / Projects</small>
+        <h2>Selected work</h2>
+        <div class="grid">
+          <article id="zertainity">
+            <div class="poster paths">
+              <svg viewBox="0 0 400 180" aria-hidden="true">
+                <g id="paths"></g>
+              </svg>
+            </div>
+            <h3>Zertainity</h3>
+            <p>
+              When classmates ask which course fits their marks and interests, a
+              list of degrees only gets them so far. I built Zertainity to help
+              them compare options.
+            </p>
+            <details>
+              <summary>Try a sample pathway</summary>
+              <label
+                >What sounds interesting?<select id="interest">
+                  <option>Building apps</option>
+                  <option>Running a business</option>
+                  <option>Exploring data</option>
+                </select></label
+              >
+              <output id="path"
+                >Compare BCA and computer science. Try building a one-page
+                expense tracker.</output
+              >
+              <p>
+                Illustrative example only. Check each college’s subject
+                requirements.
+              </p>
+            </details>
+            <div class="actions">
+              <a href="https://www.zertainity.in/">Open Zertainity →</a
+              ><a href="https://github.com/rdp12356/Zertainity">Source →</a>
+            </div>
+          </article>
+          <article id="auratune">
+            <div class="poster waves">
+              <svg viewBox="0 0 400 180" aria-hidden="true">
+                <g id="waves"></g>
+              </svg>
+            </div>
+            <h3>AuraTune</h3>
+            <p>
+              A listening app for study breaks and focus sessions. The design
+              challenge was making it easy to choose a sound, set a duration and
+              get back to work.
+            </p>
+            <details>
+              <summary>Try a silent focus timer</summary>
+              <label
+                >Session length<select id="minutes">
+                  <option>5</option>
+                  <option>15</option>
+                  <option>25</option>
+                </select></label
+              >
+              <output id="timer">05:00</output><button id="start">Start</button>
+              <button id="reset">Reset</button>
+            </details>
+            <div class="actions">
+              <a href="https://aura-tune-inky.vercel.app/">Open AuraTune →</a
+              ><a href="https://github.com/rdp12356/AuraTune">Source →</a>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section id="about">
+        <small>02 / About</small>
+        <h2>After school</h2>
+        <div class="grid">
+          <div>
+            <h3>Commerce meets code.</h3>
+            <p>
+              I’m in Class 12 in Kochi. Studying accounts gave me a reason to
+              build an expense tracker. Choosing a degree gave me a reason to
+              start Zertainity.
+            </p>
+            <button id="print">Print profile / Save PDF</button>
+          </div>
+          <div id="experience">
+            <h3>Milestones</h3>
+            <p><b>2026</b>　Google Cloud × GeeksforGeeks Badge Rush winner</p>
+            <p>
+              <b>2026</b>　Robotics, IoT and AI internship at Zoft Solutions
+            </p>
+            <p>
+              <b>2025</b>　Built a personal expense tracker with Python and Kivy
+            </p>
+          </div>
+        </div>
+        <div id="services">
+          <h3>What I work on</h3>
+          <div id="skills">
+            <details open>
+              <summary>Web applications</summary>
+              <p>
+                I use React and TypeScript for interfaces and Supabase for
+                accounts and data.
+              </p>
+            </details>
+            <details>
+              <summary>AI and automation</summary>
+              <p>
+                I connect APIs with n8n and Python, and use Cloudflare Workers
+                for lightweight services.
+              </p>
+            </details>
+            <details>
+              <summary>Product design</summary>
+              <p>
+                I let classmates try early versions and use their questions to
+                simplify forms and navigation.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+      <section id="github">
+        <small>03 / GitHub</small>
+        <h2>Code notebook</h2>
+        <p>Search up to 100 recently updated public repositories.</p>
+        <div class="actions">
+          <input
+            type="search"
+            aria-label="Search repositories"
+            placeholder="Find a repository"
+          /><select id="language" aria-label="Filter by language">
+            <option value="">All languages</option>
+          </select>
+        </div>
+        <p role="status" id="status"></p>
+        <button hidden id="retry">Retry GitHub</button>
+        <div id="repos"></div>
+        <button id="more" hidden>Show more</button>
+        <a class="external" href="https://github.com/rdp12356"
+          >All activity on GitHub →</a
+        >
+      </section>
+      <section id="contact">
+        <small>04 / Contact</small>
+        <h2>Let’s talk<span>.</span></h2>
+        <div class="grid">
+          <div>
+            <p>Have a project in mind or feedback on something I’ve built?</p>
+            <a id="email" href="mailto:johanmanoj2009@gmail.com"
+              >johanmanoj2009@gmail.com</a
+            >
+            <div class="actions">
+              <button id="copy">Copy email</button
+              ><a href="https://instagram.com/johanmanoj01">Instagram →</a>
+            </div>
+          </div>
+          <form>
+            <label>Name<input required name="name" autocomplete="name" /></label
+            ><label
+              >Email<input
+                required
+                type="email"
+                name="email"
+                autocomplete="email" /></label
+            ><label
+              >Message<textarea
+                required
+                maxlength="1200"
+                name="message"
+              ></textarea></label
+            ><button class="primary">Open email draft →</button>
+          </form>
+        </div>
+      </section>
+    </main>
+    <footer>© Johan Manoj <a href="#home">Back to top ↑</a></footer>
+    <dialog aria-label="Quick navigation">
+      <button id="close">Close ×</button>
+      <h3>Jump to</h3>
+      <p id="visited"></p>
+      <input placeholder="Search sections" aria-label="Search sections" />
+      <div id="results"></div>
+    </dialog>
+    <script type="module" src="/src/coast.js"></script>
   </body>
 </html>
