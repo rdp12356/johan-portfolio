@@ -1,72 +1,47 @@
-import { motion as Motion } from 'framer-motion'
 import TechMarquee from './TechMarquee'
-import { useGitHubData } from '../hooks/useGitHubData'
-
-const containerVariants = {
-  hidden: { opacity: 0 },
-  show: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.2,
-      delayChildren: 0.1,
-    },
-  },
-}
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 25 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: 'easeOut' } },
-}
-
 function Hero() {
-  const username = 'rdp12356'
-  const { repos, loading } = useGitHubData(username)
-  const latestProject = !loading && repos.length > 0 ? repos[0].name : 'AI Tools'
-
   const scrollToSection = (sectionId) => {
     const target = document.getElementById(sectionId)
     if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      target.scrollIntoView({ behavior: 'auto', block: 'start' })
     }
   }
 
   return (
-    <section id="home" className="relative flex min-h-screen items-center overflow-hidden px-6 pb-20 pt-32 sm:px-8">
+    <section id="home" className="relative flex min-h-screen items-center overflow-hidden px-6 pb-32 pt-32 sm:px-8">
       <div className="hero-gradient" aria-hidden="true" />
       <div className="hero-noise" aria-hidden="true" />
 
-      <Motion.div
-        variants={containerVariants}
-        initial="hidden"
-        animate="show"
+      <div
+
         className="relative z-10 mx-auto w-full max-w-6xl"
       >
-        <Motion.p variants={itemVariants} className="text-sm uppercase tracking-[0.35em] text-cyan-300">
-          Personal Portfolio
-        </Motion.p>
+        <p className="text-sm uppercase tracking-[0.35em] text-cyan-800 dark:text-cyan-300">
+          Kochi, Kerala · India
+        </p>
 
-        <Motion.h1
-          variants={itemVariants}
+        <h1
+
           className="mt-5 max-w-4xl text-5xl font-black leading-tight text-slate-900 dark:text-white sm:text-6xl md:text-8xl tracking-tighter"
         >
           Johan Manoj
-        </Motion.h1>
+        </h1>
 
-        <Motion.p
-          variants={itemVariants}
+        <p
+
           className="mt-5 max-w-2xl text-lg font-bold text-slate-600 dark:text-slate-300 sm:text-2xl"
         >
-          AI Automation Developer | Cloud Systems Builder
-        </Motion.p>
+          I build web apps and automate everyday tasks.
+        </p>
 
-        <Motion.p
-          variants={itemVariants}
+        <p
+
           className="mt-8 max-w-2xl text-sm leading-relaxed text-slate-500 dark:text-slate-400 sm:text-base"
         >
-          Building thoughtful digital products at the intersection of creativity, commerce, and emerging AI.
-        </Motion.p>
+          I’m a Class 12 commerce student. I started Zertainity to help other students compare courses and careers while I figure out my own next step.
+        </p>
 
-        <Motion.div variants={itemVariants} className="mt-10 flex flex-wrap gap-4">
+        <div className="mt-10 flex flex-wrap gap-4">
           <button
             onClick={() => scrollToSection('projects')}
             className="glow-button hover-glow group rounded-full bg-slate-900 px-7 py-3 text-sm font-semibold text-white transition-all hover:-translate-y-1 dark:bg-white dark:text-slate-900"
@@ -79,11 +54,11 @@ function Hero() {
           >
             Contact Me
           </button>
-        </Motion.div>
+        </div>
 
         {/* Status Indicator */}
-        <Motion.div 
-          variants={itemVariants}
+        <div
+
           className="mt-16 flex items-center gap-3"
         >
           <div className="relative flex h-3 w-3">
@@ -91,13 +66,13 @@ function Hero() {
             <span className="relative inline-flex h-3 w-3 rounded-full bg-emerald-500"></span>
           </div>
           <span className="text-xs font-black uppercase tracking-widest text-slate-500 dark:text-slate-400">
-            Current Status: <span className="text-slate-900 dark:text-white">{loading ? 'Syncing...' : `Building ${latestProject}`} 🔨</span>
+            Currently building <a className="underline underline-offset-4" href="#projects">Zertainity</a>
           </span>
-        </Motion.div>
-      </Motion.div>
+        </div>
+      </div>
 
       {/* Background Marquee */}
-      <div className="absolute bottom-0 left-0 w-full opacity-50">
+      <div className="absolute bottom-0 left-0 w-full opacity-80">
         <TechMarquee />
       </div>
     </section>

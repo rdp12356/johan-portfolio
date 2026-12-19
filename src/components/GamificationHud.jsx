@@ -15,11 +15,11 @@ function GamificationHud({ game }) {
           borderRadius: isExpanded ? 20 : 20,
         }}
         transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-        className="fixed bottom-5 right-5 z-[70] overflow-hidden border border-cyan-400/30 bg-slate-950/80 text-white shadow-[0_8px_32px_rgba(0,0,0,0.4),0_0_20px_rgba(34,211,238,0.2)] backdrop-blur-xl"
+        className="max-w-[90vw] max-h-[75dvh] fixed bottom-5 right-5 z-[70] overflow-y-auto border border-cyan-400/30 bg-slate-950/80 text-white shadow-[0_8px_32px_rgba(0,0,0,0.4),0_0_20px_rgba(34,211,238,0.2)] backdrop-blur-xl"
       >
-        <button
+        <button aria-expanded={isExpanded} aria-label="Exploration progress"
           onClick={() => setIsExpanded(!isExpanded)}
-          className="flex w-full items-center justify-between p-2.5 px-3 outline-none"
+          className="flex w-full items-center justify-between p-2.5 px-3 "
         >
           <div className="flex items-center gap-2.5">
             <FiZap className={`text-cyan-300 transition-transform ${isExpanded ? 'rotate-12' : 'animate-pulse'}`} size={14} />
@@ -110,7 +110,7 @@ function GamificationHud({ game }) {
             initial={{ opacity: 0, scale: 0.8, x: 20 }}
             animate={{ opacity: 1, scale: 1, x: 0 }}
             exit={{ opacity: 0, scale: 0.8, x: 10 }}
-            className="fixed bottom-20 right-6 z-[71] rounded-lg border border-cyan-400/40 bg-slate-900/90 px-3 py-1.5 text-[11px] font-medium text-cyan-50 shadow-xl"
+            className="pointer-events-none fixed bottom-20 right-6 z-[71] rounded-lg border border-cyan-400/40 bg-slate-900/90 px-3 py-1.5 text-[11px] font-medium text-cyan-50 shadow-xl"
           >
             {game.recentEvent}
           </Motion.div>

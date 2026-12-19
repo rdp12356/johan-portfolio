@@ -27,8 +27,6 @@ export const defaultProjects = [
     title: 'Zertainity',
     description:
       'AI-powered career guidance platform helping students discover the best academic and career pathways.',
-    image:
-      'https://images.unsplash.com/photo-1529078155058-5d716f45d604?auto=format&fit=crop&w=1400&q=80',
     liveUrl: 'https://www.zertainity.in/',
     githubUrl: 'https://github.com/rdp12356/Zertainity',
     updatedAt: '2026-04-11T00:00:00.000Z',
@@ -37,10 +35,8 @@ export const defaultProjects = [
     id: 'auratune',
     title: 'AuraTune',
     description:
-      'A scientifically-tuned binaural beats platform for focus and relaxation. Cross-platform support.',
-    image:
-      'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1400&q=80',
-    liveUrl: 'https://auratune.vercel.app/',
+      'A listening app with binaural beats for focus and relaxation.',
+    liveUrl: 'https://aura-tune-inky.vercel.app/',
     githubUrl: 'https://github.com/rdp12356/AuraTune',
     updatedAt: '2026-03-28T00:00:00.000Z',
   },

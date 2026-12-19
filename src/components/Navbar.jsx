@@ -6,7 +6,7 @@ function Navbar({ activeSection, theme, onToggleTheme }) {
   const scrollToSection = (sectionId) => {
     const target = document.getElementById(sectionId)
     if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      target.scrollIntoView({ behavior: 'auto', block: 'start' })
     }
   }
 
@@ -20,10 +20,10 @@ function Navbar({ activeSection, theme, onToggleTheme }) {
           <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-slate-900/10 text-[11px] tracking-[0.2em] dark:bg-white/10">
             JM
           </span>
-          Johan Manoj
+          <span className="hidden min-[380px]:inline">Johan Manoj</span>
         </button>
 
-        <div className="hidden items-center gap-1 md:flex">
+        <div className="hidden items-center gap-1 lg:flex">
           {navLinks.map((item) => {
             const isActive = activeSection === item.id
             return (
@@ -45,6 +45,9 @@ function Navbar({ activeSection, theme, onToggleTheme }) {
           })}
         </div>
 
+        <select aria-label="Go to section" className="lg:hidden w-24 bg-transparent text-sm" value={activeSection} onChange={event => scrollToSection(event.target.value)}>
+          {navLinks.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}
+        </select>
         <button
           onClick={onToggleTheme}
           className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-800 transition hover:scale-105 hover:shadow-[0_0_20px_rgba(6,182,212,0.34)] dark:border-white/20 dark:bg-white/10 dark:text-slate-100"

@@ -4,14 +4,13 @@ const STORAGE_KEY = 'johan-portfolio-theme'
 
 export function useTheme() {
   const [theme, setTheme] = useState(() => {
-    const storedTheme = localStorage.getItem(STORAGE_KEY)
-    return storedTheme || 'dark'
+    try { return localStorage.getItem(STORAGE_KEY) === 'light' ? 'light' : 'dark' } catch { return 'dark' }
   })
 
   useEffect(() => {
     const root = document.documentElement
     root.classList.toggle('dark', theme === 'dark')
-    localStorage.setItem(STORAGE_KEY, theme)
+    try { localStorage.setItem(STORAGE_KEY, theme) } catch { /* Storage disabled */ }
   }, [theme])
 
   const toggleTheme = () => {

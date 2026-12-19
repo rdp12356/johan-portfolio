@@ -16,7 +16,7 @@ function Contact() {
     )}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`)}`
 
     window.location.href = mailto
-    event.currentTarget.reset()
+
   }
 
   return (
@@ -24,7 +24,7 @@ function Contact() {
       <div className="mx-auto max-w-6xl">
         <SectionTitle
           eyebrow="Contact"
-          title="Let Us Build Something Useful"
+          title="Get in touch"
           description="Open to collaboration, internships, student projects, and product-focused conversations."
         />
 
@@ -84,7 +84,7 @@ function Contact() {
               type="submit"
               className="glow-button hover-glow rounded-full bg-slate-900 px-6 py-3 text-sm font-semibold text-white transition hover:-translate-y-1 dark:bg-white dark:text-slate-900"
             >
-              Send Message
+              Open email draft
             </button>
           </Motion.form>
           </TiltCard>

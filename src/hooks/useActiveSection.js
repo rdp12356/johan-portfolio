@@ -1,36 +1,27 @@
 import { useEffect, useState } from 'react'
 
 export function useActiveSection(sectionIds) {
-  const [activeSection, setActiveSection] = useState(sectionIds[0] || '')
-
+  const [active, setActive] = useState(sectionIds[0])
   useEffect(() => {
-    const sections = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter(Boolean)
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visibleSection = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
-
-        if (visibleSection?.target?.id) {
-          setActiveSection(visibleSection.target.id)
-        }
-      },
-      {
-        rootMargin: '-20% 0px -60% 0px',
-        threshold: [0.25, 0.5, 0.75],
-      },
-    )
-
-    sections.forEach((section) => observer.observe(section))
-
+    const sections = sectionIds.map(id => document.getElementById(id)).filter(Boolean)
+    let frame
+    function update() {
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(() => {
+        const bottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2
+        const current = bottom ? sections.at(-1) : sections.findLast(section =>
+          section.getBoundingClientRect().top <= Math.max(96, window.innerHeight * 0.3))
+        setActive(current?.id || sectionIds[0])
+      })
+    }
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
     return () => {
-      sections.forEach((section) => observer.unobserve(section))
-      observer.disconnect()
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
     }
   }, [sectionIds])
-
-  return activeSection
+  return active
 }

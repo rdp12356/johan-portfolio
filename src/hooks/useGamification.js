@@ -17,6 +17,7 @@ export function useGamification() {
   const visitSetRef = useRef(new Set())
   const unlockedRef = useRef(new Set())
   const actionCooldownRef = useRef(new Map())
+  const [streak, setStreak] = useState(0)
   const streakRef = useRef({ count: 0, lastVisitAt: 0 })
 
   const addXp = (amount, reason) => {
@@ -55,6 +56,7 @@ export function useGamification() {
           const withinComboWindow = now - streakRef.current.lastVisitAt < 32000
           streakRef.current.count = withinComboWindow ? streakRef.current.count + 1 : 1
           streakRef.current.lastVisitAt = now
+          setStreak(streakRef.current.count)
 
           const comboBonus = streakRef.current.count >= 3 ? 30 : 0
           addXp(120 + comboBonus, comboBonus ? `${id} discovered (Combo)` : `${id} discovered`)
@@ -72,8 +74,7 @@ export function useGamification() {
         })
       },
       {
-        threshold: 0.5,
-        rootMargin: '-10% 0px -30% 0px',
+        threshold: 0, rootMargin: "0px 0px -80px",
       },
     )
 
@@ -135,10 +136,10 @@ export function useGamification() {
       xpProgress,
       visitedCount: visitedSections.length,
       totalSections: navLinks.length,
-      streak: streakRef.current.count,
+      streak,
       achievements,
       recentEvent,
     }),
-    [achievements, level, recentEvent, visitedSections.length, xp, xpInLevel, xpProgress, streakRef.current.count],
+    [achievements, level, recentEvent, visitedSections.length, xp, xpInLevel, xpProgress, streak],
   )
 }

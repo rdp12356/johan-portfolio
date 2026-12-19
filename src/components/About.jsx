@@ -16,8 +16,8 @@ function About() {
       <div className="mx-auto max-w-6xl">
         <SectionTitle
           eyebrow="About"
-          title="Commerce Student, Tech-First Mindset"
-          description="I am Johan Manoj, a commerce student passionate about technology, AI workflows, and building products that solve practical problems for real users."
+          title="From commerce to code"
+          description="I study commerce in Kochi and write software after school."
         />
 
         <div className="grid gap-10 lg:grid-cols-[1.2fr_0.8fr]">
@@ -30,8 +30,7 @@ function About() {
             className="glass-card p-7 sm:p-8"
           >
             <p className="leading-relaxed text-slate-600 dark:text-slate-300">
-              I enjoy blending analytical thinking with design clarity. From web interfaces to productivity apps,
-              I focus on clean architecture, smooth UX, and tools that scale with user needs.
+              My first testers are often classmates. When I built an expense tracker, their feedback helped me decide what to change. With Zertainity, I’m working on a question we all face. Which courses fit our marks and interests?
             </p>
 
             <div className="mt-8 grid gap-3 sm:grid-cols-3">

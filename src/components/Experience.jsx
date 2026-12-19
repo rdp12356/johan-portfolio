@@ -1,69 +1,8 @@
-import { useEffect, useState } from 'react'
 import { motion as Motion } from 'framer-motion'
 import { FiArrowUpRight } from 'react-icons/fi'
-import { defaultProjects, timeline } from '../data/content'
-import { GITHUB_SELECTED_REPOS } from '../data/config'
+import { timeline } from '../data/content'
 import SectionTitle from './SectionTitle'
 import TiltCard from './TiltCard'
-
-const GITHUB_USERNAME = import.meta.env.VITE_GITHUB_USERNAME || 'rdp12356'
-
-function formatDateLabel(dateValue) {
-  if (!dateValue) {
-    return ''
-  }
-
-  const date = new Date(dateValue)
-  if (Number.isNaN(date.getTime())) {
-    return ''
-  }
-
-  return new Intl.DateTimeFormat('en-IN', {
-    day: '2-digit',
-    month: 'short',
-    year: 'numeric',
-  }).format(date)
-}
-
-function toTimelineFromProjects(projects) {
-  return projects
-    .filter((project) => Boolean(project.updatedAt))
-    .sort((a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime())
-    .slice(0, 5)
-    .map((project) => {
-      const date = new Date(project.updatedAt)
-      const year = Number.isNaN(date.getTime()) ? 'Recent' : String(date.getFullYear())
-      const dateLabel = formatDateLabel(project.updatedAt)
-
-      return {
-        year,
-        title: `${project.title} Updated`,
-        details: dateLabel
-          ? `Latest public update on ${dateLabel}. ${project.description}`
-          : project.description,
-        githubUrl: project.githubUrl,
-      }
-    })
-}
-
-async function fetchExperienceFromGitHub() {
-  try {
-    const reposParam = GITHUB_SELECTED_REPOS.length > 0 
-      ? `&repos=${encodeURIComponent(GITHUB_SELECTED_REPOS.join(','))}` 
-      : ''
-    const endpointResponse = await fetch(`/api/github-projects?username=${encodeURIComponent(GITHUB_USERNAME)}&limit=8${reposParam}`)
-    if (endpointResponse.ok) {
-      const payload = await endpointResponse.json()
-      if (Array.isArray(payload.projects) && payload.projects.length > 0) {
-        return toTimelineFromProjects(payload.projects)
-      }
-    }
-  } catch {
-    // Fall through to other sources.
-  }
-
-  return toTimelineFromProjects(defaultProjects)
-}
 
 function Experience() {
   const timelineItems = timeline

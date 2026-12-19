@@ -11,7 +11,7 @@ const services = [
     bg: 'bg-cyan-500/10'
   },
   {
-    title: 'Web Architect',
+    title: 'Web apps',
     desc: 'Scalable, high-performance web applications built with React and modern cloud backends.',
     icon: FiBox,
     color: 'text-purple-500',
@@ -38,8 +38,8 @@ function Services() {
     <section id="services" className="px-6 py-24 sm:px-8 bg-slate-50 dark:bg-slate-950/50 transition-colors">
       <div className="mx-auto max-w-6xl">
         <SectionTitle
-          title="Solutions"
-          subtitle="How I help teams and businesses build the future."
+          eyebrow="Services" title="What I build"
+          description="From small n8n workflows to full web applications."
         />
 
         <div className="mt-16 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">

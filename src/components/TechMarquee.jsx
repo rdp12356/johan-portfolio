@@ -1,4 +1,3 @@
-import { motion as Motion } from 'framer-motion'
 import { 
   SiReact, SiTailwindcss, SiPython, SiN8N, 
   SiSupabase, SiDocker, SiVercel, SiGithub,
@@ -22,12 +21,12 @@ const technologies = [
 
 function TechMarquee() {
   return (
-    <div className="relative flex overflow-x-hidden py-12">
+    <div className="relative flex overflow-x-hidden py-8">
       <div className="flex animate-marquee whitespace-nowrap">
         {[...technologies, ...technologies].map((tech, index) => (
           <div key={index} className="mx-8 flex items-center gap-3">
-            <tech.icon className="text-3xl text-slate-400/50 transition-colors hover:text-cyan-500" />
-            <span className="text-lg font-black uppercase tracking-widest text-slate-400/30">
+            <tech.icon className="text-3xl text-slate-500 dark:text-slate-300 transition-colors hover:text-cyan-500" />
+            <span className="text-lg font-black uppercase tracking-widest text-slate-500 dark:text-slate-300">
               {tech.name}
             </span>
           </div>
