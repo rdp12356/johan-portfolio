@@ -829,3 +829,79 @@ h3,
     }
   }
 }
+
+@media screen {
+  .project-stage:has(.actual-window) {
+    aspect-ratio: auto;
+    padding: 66px 6% 72px;
+    min-height: 0;
+  }
+  .actual-window {
+    display: block;
+    max-width: 1000px;
+    background: #11131b;
+    color: #fff;
+    border: 1px solid #ffffff45;
+    border-radius: 14px;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .preview-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 38px;
+    padding: 0 12px;
+    font-size: 11px;
+    background: #10131b;
+    color: #cbd0de;
+    border-bottom: 1px solid #ffffff1c;
+    font-family: Manrope, system-ui, sans-serif;
+  }
+  .browser-dots { display: flex; gap: 4px; flex-shrink: 0 }
+  .browser-dots i { width: 6px; height: 6px; border-radius: 50%; background: #727783 }
+  .preview-address { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1 }
+  .preview-status { display: inline-flex; gap: 6px; align-items: center; flex-shrink: 0; font-size: 10px }
+  .preview-status .status-dot { width: 5px; height: 5px; box-shadow: none }
+  .actual-window img { display: block; width: 100%; height: auto }
+  .preview-body { position: relative; background: #0d101d }
+  .preview-hover, .preview-launch {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border: 1px solid #d5ff6070;
+    border-radius: 8px;
+    padding: 11px 15px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #14190b;
+    background: #d5ff60;
+    box-shadow: 0 12px 34px #0006;
+  }
+  .preview-hover {
+    position: absolute;
+    bottom: 18px;
+    right: 18px;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity .2s, transform .2s;
+  }
+  .actual-window:hover .preview-hover, .actual-window:focus-visible .preview-hover { opacity: 1; transform: none }
+  .preview-launch { position: absolute; right: 16px; bottom: 16px }
+  .preview-launch:hover { background: #ecffae }
+  .actual-window iframe { display: block; width: 100%; height: clamp(420px, 58vw, 660px); border: 0; background: #0d101d }
+  .project-stage:has(.is-interactive) .actual-window { transform: none !important }
+  .project-stage:has(.is-interactive) { padding-inline: 3% }
+  .project-stage:has(.is-interactive) .stage-spotlight { opacity: 0 }
+  @media (max-width: 660px) {
+    .project-stage:has(.actual-window) { padding: 36px 3% 54px; }
+    .actual-window { border-radius: 8px }
+    .preview-toolbar { height: 32px; padding: 0 7px; gap: 6px; font-size: 9px }
+    .preview-status { font-size: 8px }
+    .browser-dots i { width: 4px; height: 4px }
+    .preview-launch { font-size: 10px; padding: 8px 10px; right: 8px; bottom: 8px }
+    .preview-hover { display: none }
+    .actual-window iframe { height: min(72svh, 680px); min-height: 440px }
+  }
+}

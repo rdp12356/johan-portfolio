@@ -338,3 +338,39 @@ motion.addEventListener('click', () => {
 })
 reduced.addEventListener('change', resetMotion)
 scheduleShift()
+
+// Mount the actual app only after an intentional visitor action.
+const liveWindow = document.querySelector('.auratune-window')
+const liveBody = document.querySelector('#auratune-preview')
+const liveStatus = document.querySelector('#auratune-preview-status')
+const liveButtons = [...document.querySelectorAll('[data-live-preview]')]
+const previewPoster = liveBody.querySelector('img')
+let liveFrame = null
+function toggleLivePreview() {
+  const opening = !liveFrame
+  if (opening) {
+    liveFrame = document.createElement('iframe')
+    liveFrame.title = 'Live interactive AuraTune app'
+    liveFrame.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-popups')
+    liveFrame.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin')
+    liveFrame.setAttribute('allow', 'autoplay; fullscreen')
+    liveFrame.src = 'https://aura-tune-inky.vercel.app/'
+    previewPoster.hidden = true
+    liveButtons[0].hidden = true
+    liveBody.append(liveFrame)
+    liveStatus.textContent = 'Interactive embed'
+    liveWindow.classList.add('is-interactive')
+  } else {
+    liveFrame.remove()
+    liveFrame = null
+    previewPoster.hidden = false
+    liveButtons[0].hidden = false
+    liveStatus.textContent = 'Public app preview'
+    liveWindow.classList.remove('is-interactive')
+  }
+  for (const button of liveButtons) button.setAttribute('aria-expanded', String(opening))
+  const control = liveButtons[1]
+  control.firstChild.textContent = opening ? 'Close live preview ' : 'Start live preview '
+  if (opening || document.activeElement === liveButtons[0]) control.focus({preventScroll:true})
+}
+for (const button of liveButtons) button.addEventListener('click', toggleLivePreview)
