@@ -565,3 +565,7 @@
     display: none;
   }
 }
+@media screen {
+  .product-top span{color:inherit}
+  .product-top span:last-child{opacity:.8}
+}

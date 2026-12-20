@@ -12,6 +12,7 @@ try {
   const gl = canvas.getContext('webgl', {
     alpha: true,
     antialias: false,
+    preserveDrawingBuffer: true,
     powerPreference: 'low-power',
   })
   if (gl) {
