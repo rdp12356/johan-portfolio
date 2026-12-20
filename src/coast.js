@@ -42,8 +42,16 @@ function progress() {
   $('header progress').value =
     (100 * scrollY) / Math.max(1, root.scrollHeight - innerHeight)
 }
-addEventListener('scroll', progress, { passive: true })
-new ResizeObserver(progress).observe(document.body)
+let progressFrame = 0
+function scheduleProgress() {
+  if (progressFrame) return
+  progressFrame = requestAnimationFrame(() => {
+    progressFrame = 0
+    progress()
+  })
+}
+addEventListener('scroll', scheduleProgress, { passive: true })
+new ResizeObserver(scheduleProgress).observe(document.body)
 
 $('#interest').onchange = (e) =>
   ($('#path').textContent = [
@@ -132,9 +140,35 @@ function openMenu() {
 on('menu', openMenu)
 on('close', () => dialog.close())
 search.oninput = renderMenu
-search.onkeydown = (e) => {
-  if (e.key === 'Enter') $('#results a')?.click()
-}
+dialog.addEventListener('keydown', (e) => {
+  const items = [...dialog.querySelectorAll('#results a')]
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    e.preventDefault()
+    const current = items.indexOf(document.activeElement)
+    const next =
+      current < 0
+        ? e.key === 'ArrowDown'
+          ? 0
+          : items.length - 1
+        : (current + (e.key === 'ArrowDown' ? 1 : -1) + items.length) %
+          items.length
+    items[next]?.focus()
+  } else if (e.key === 'Enter' && document.activeElement === search) {
+    e.preventDefault()
+    items[0]?.click()
+  }
+})
+dialog.addEventListener('click', (e) => {
+  if (e.target !== dialog) return
+  const rect = dialog.getBoundingClientRect()
+  if (
+    e.clientX < rect.left ||
+    e.clientX > rect.right ||
+    e.clientY < rect.top ||
+    e.clientY > rect.bottom
+  )
+    dialog.close()
+})
 addEventListener('keydown', (e) => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
     e.preventDefault()
