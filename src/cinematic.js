@@ -164,62 +164,177 @@ const reveal = new IntersectionObserver(
 )
 sections.forEach((el) => reveal.observe(el))
 document.documentElement.classList.add('motion-ready')
+const sculpture = hero.querySelector('.sculpture-layer')
+const stages = [...document.querySelectorAll('.project-stage')]
+const clear = (el, ...props) =>
+  props.forEach((prop) => el.style.removeProperty(prop))
+const clamp = (v, min, max) => Math.min(max, Math.max(min, v))
+const magnetic = [...document.querySelectorAll('.magnetic')]
 let scrollFrame = 0
 function shift() {
   scrollFrame = 0
-  if (paused || !visible) return
-  image.style.setProperty(
-    '--scroll-shift',
-    Math.min(120, scrollY * 0.13) + 'px',
-  )
+  if (paused) return
+  if (visible)
+    sculpture.style.setProperty(
+      '--scroll-shift',
+      Math.min(130, scrollY * 0.16) + 'px',
+    )
+  for (const stage of stages) {
+    if (!stage.classList.contains('in-view')) continue
+    const r = stage.getBoundingClientRect()
+    const t = clamp(
+      (innerHeight / 2 - r.top - r.height / 2) / (innerHeight / 2),
+      -1,
+      1,
+    )
+    stage.style.setProperty('--stage-y', t * 17 + 'px')
+    stage.style.setProperty('--stage-text-x', t * -48 + 'px')
+  }
 }
-addEventListener(
-  'scroll',
-  () => {
-    if (!scrollFrame) scrollFrame = requestAnimationFrame(shift)
-  },
-  { passive: true },
-)
+function scheduleShift() {
+  if (!scrollFrame) scrollFrame = requestAnimationFrame(shift)
+}
+addEventListener('scroll', scheduleShift, { passive: true })
+addEventListener('resize', scheduleShift, { passive: true })
 hero.addEventListener('pointermove', (e) => {
   if (paused || e.pointerType !== 'mouse') return
   const r = hero.getBoundingClientRect()
-  image.style.setProperty('--art-x', (e.clientX / r.width - 0.5) * -18 + 'px')
-  image.style.setProperty(
-    '--art-y',
-    ((e.clientY - r.top) / r.height - 0.5) * -14 + 'px',
+  const x = clamp((e.clientX - r.left) / r.width, 0, 1)
+  const y = clamp((e.clientY - r.top) / r.height, 0, 1)
+  hero.style.setProperty('--mx', x * 100 + '%')
+  hero.style.setProperty('--my', y * 100 + '%')
+  sculpture.style.setProperty('--art-x', (x - 0.5) * -36 + 'px')
+  sculpture.style.setProperty('--art-y', (y - 0.5) * -28 + 'px')
+  sculpture.style.setProperty('--art-rotate', (x - 0.5) * 5 + 'deg')
+})
+function resetHero() {
+  clear(hero, '--mx', '--my')
+  clear(sculpture, '--art-x', '--art-y', '--art-rotate')
+}
+hero.addEventListener('pointerleave', resetHero)
+for (const stage of stages) {
+  stage.addEventListener('pointermove', (e) => {
+    if (paused || e.pointerType !== 'mouse') return
+    const r = stage.getBoundingClientRect()
+    const x = clamp((e.clientX - r.left) / r.width, 0, 1)
+    const y = clamp((e.clientY - r.top) / r.height, 0, 1)
+    stage.style.setProperty('--rx', (0.5 - y) * 9 + 'deg')
+    stage.style.setProperty('--ry', (x - 0.5) * 9 + 'deg')
+    stage.style.setProperty('--spot-x', x * 100 + '%')
+    stage.style.setProperty('--spot-y', y * 100 + '%')
+  })
+  stage.addEventListener('pointerleave', () =>
+    clear(stage, '--rx', '--ry', '--spot-x', '--spot-y'),
   )
+}
+for (const el of magnetic) {
+  el.addEventListener('pointermove', (e) => {
+    if (paused || e.pointerType !== 'mouse') return
+    const r = el.getBoundingClientRect()
+    el.style.setProperty(
+      '--mag-x',
+      clamp((e.clientX - r.left - r.width / 2) * 0.12, -6, 6) + 'px',
+    )
+    el.style.setProperty(
+      '--mag-y',
+      clamp((e.clientY - r.top - r.height / 2) * 0.16, -5, 5) + 'px',
+    )
+  })
+  el.addEventListener('pointerleave', () => clear(el, '--mag-x', '--mag-y'))
+}
+document.querySelector('main').addEventListener('pointermove', (e) => {
+  if (paused || e.pointerType !== 'mouse') return
+  const card = e.target.closest(
+    '.tools > div,.solutions details,.repo-overview > div,#repos a',
+  )
+  if (!card) return
+  const r = card.getBoundingClientRect()
+  card.style.setProperty('--spot-x', e.clientX - r.left + 'px')
+  card.style.setProperty('--spot-y', e.clientY - r.top + 'px')
 })
-hero.addEventListener('pointerleave', () => {
-  image.style.removeProperty('--art-x')
-  image.style.removeProperty('--art-y')
-})
-motion.addEventListener('click', () => {
-  if (paused) {
-    image.style.removeProperty('--art-x')
-    image.style.removeProperty('--art-y')
-    image.style.removeProperty('--scroll-shift')
+const nav = document.querySelector('.links')
+let navTarget = null
+function positionNav(link) {
+  if (!link) {
+    nav.style.setProperty('--nav-opacity', '0')
+    return
   }
+  nav.style.setProperty('--nav-x', link.offsetLeft + 'px')
+  nav.style.setProperty('--nav-w', link.offsetWidth + 'px')
+  nav.style.setProperty('--nav-opacity', '1')
+}
+function activeNav() {
+  positionNav(navTarget || nav.querySelector('[aria-current]'))
+}
+nav.addEventListener('pointerover', (e) => {
+  const link = e.target.closest('a')
+  if (link) {
+    navTarget = link
+    activeNav()
+  }
+})
+nav.addEventListener('pointerleave', () => {
+  navTarget = null
+  activeNav()
+})
+nav.addEventListener('focusin', (e) => {
+  navTarget = e.target.closest('a')
+  activeNav()
+})
+nav.addEventListener('focusout', (e) => {
+  if (!nav.contains(e.relatedTarget)) {
+    navTarget = null
+    activeNav()
+  }
+})
+new MutationObserver(activeNav).observe(nav, {
+  subtree: true,
+  attributes: true,
+  attributeFilter: ['aria-current'],
+})
+new ResizeObserver(activeNav).observe(nav)
+document.fonts.ready.then(activeNav)
+activeNav()
+for (const button of document.querySelectorAll('[data-demo]')) {
+  button.addEventListener('click', () => {
+    const details = document
+      .getElementById(button.dataset.demo)
+      ?.querySelector('details')
+    if (!details) return
+    details.open = true
+    const summary = details.querySelector('summary')
+    summary.focus({ preventScroll: true })
+    details.scrollIntoView({
+      block: 'center',
+      behavior: paused || reduced.matches ? 'instant' : 'smooth',
+    })
+  })
+}
+function resetMotion() {
+  if (paused) {
+    resetHero()
+    clear(sculpture, '--scroll-shift')
+    clear(image, '--art-x', '--art-y', '--scroll-shift')
+    for (const stage of stages)
+      clear(
+        stage,
+        '--stage-y',
+        '--stage-text-x',
+        '--rx',
+        '--ry',
+        '--spot-x',
+        '--spot-y',
+      )
+    for (const el of magnetic) clear(el, '--mag-x', '--mag-y')
+  } else scheduleShift()
+}
+motion.addEventListener('click', () => {
+  resetMotion()
   try {
     localStorage.setItem('portfolio-motion', paused ? 'paused' : 'running')
   } catch {
     /* Optional preference */
   }
 })
-for (const card of document.querySelectorAll('.depth-card')) {
-  card.addEventListener('pointermove', (e) => {
-    if (paused || e.pointerType !== 'mouse') return
-    const rect = card.getBoundingClientRect()
-    card.style.setProperty(
-      '--rx',
-      (0.5 - (e.clientY - rect.top) / rect.height) * 7 + 'deg',
-    )
-    card.style.setProperty(
-      '--ry',
-      ((e.clientX - rect.left) / rect.width - 0.5) * 7 + 'deg',
-    )
-  })
-  card.addEventListener('pointerleave', () => {
-    card.style.removeProperty('--rx')
-    card.style.removeProperty('--ry')
-  })
-}
+reduced.addEventListener('change', resetMotion)
+scheduleShift()

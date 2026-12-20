@@ -82,7 +82,22 @@
       href="/hero-orbit.webp"
       fetchpriority="high"
     />
+    <link
+      rel="preload"
+      href="/fonts/space-grotesk.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/manrope.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="stylesheet" href="/src/cinematic.css" />
+    <link rel="stylesheet" href="/src/motion-plus.css" />
   </head>
   <body>
     <a class="skip" href="#projects">Skip to projects</a>
@@ -103,8 +118,8 @@
             <kbd>Ctrl K</kbd>
           </button>
           <a class="nav-contact" href="#contact"
-            >Contact <span aria-hidden="true">↗</span></a
-          >
+            >Contact <span class="arrow-icon arrow-up" aria-hidden="true"></span
+          ></a>
         </div>
       </nav>
       <progress aria-label="Page progress" value="0" max="100"></progress>
@@ -114,23 +129,73 @@
         <div class="hero-media" aria-hidden="true">
           <div class="hero-image" id="hero-image"></div>
           <canvas id="aurora"></canvas>
+          <div class="hero-spotlight"></div>
+          <div class="hero-grid"></div>
           <div class="hero-vignette"></div>
         </div>
         <div class="hero-content wrap">
+          <div class="sculpture-layer" aria-hidden="true">
+            <div class="sculpture-float">
+              <img
+                src="/hero-sculpture.webp"
+                alt=""
+                width="1100"
+                height="1100"
+                fetchpriority="high"
+                decoding="async"
+              />
+            </div>
+          </div>
           <div class="hero-meta">
             <span class="location"><i></i> KOCHI, KERALA, INDIA</span
-            ><span>AI &amp; SOFTWARE DEVELOPMENT</span>
+            ><span
+              class="role-cycle"
+              aria-label="AI automation, web development and cloud systems"
+              ><span aria-hidden="true"
+                >AI AUTOMATION<br />WEB DEVELOPMENT<br />CLOUD SYSTEMS</span
+              ></span
+            >
           </div>
           <div class="hero-copy">
-            <h1 aria-label="Johan Manoj">
-              <span class="text-mask"
-                ><span class="headline-line">JOHAN</span></span
-              ><span class="text-mask"
-                ><span class="headline-line accent-name"
-                  >MANOJ<span>.</span></span
-                ></span
-              >
-            </h1>
+            <div class="name-stack">
+              <h1 aria-label="Johan Manoj">
+                <span class="text-mask" aria-hidden="true"
+                  ><span class="headline-line"
+                    ><span class="letter" style="--i: 0">J</span
+                    ><span class="letter" style="--i: 1">O</span
+                    ><span class="letter" style="--i: 2">H</span
+                    ><span class="letter" style="--i: 3">A</span
+                    ><span class="letter" style="--i: 4">N</span></span
+                  ></span
+                >
+                <span class="text-mask" aria-hidden="true"
+                  ><span class="headline-line accent-name"
+                    ><span class="letter" style="--i: 0">M</span
+                    ><span class="letter" style="--i: 1">A</span
+                    ><span class="letter" style="--i: 2">N</span
+                    ><span class="letter" style="--i: 3">O</span
+                    ><span class="letter" style="--i: 4">J</span
+                    ><span class="letter dot" style="--i: 5">.</span></span
+                  ></span
+                >
+              </h1>
+              <div class="name-outline" aria-hidden="true">
+                <span class="outline-line"
+                  ><span class="outline-letter">J</span
+                  ><span class="outline-letter">O</span
+                  ><span class="outline-letter">H</span
+                  ><span class="outline-letter">A</span
+                  ><span class="outline-letter">N</span></span
+                ><span class="outline-line"
+                  ><span class="outline-letter">M</span
+                  ><span class="outline-letter">A</span
+                  ><span class="outline-letter">N</span
+                  ><span class="outline-letter">O</span
+                  ><span class="outline-letter">J</span
+                  ><span class="outline-letter">.</span></span
+                >
+              </div>
+            </div>
             <div class="hero-under">
               <h2>Building software <br />with purpose.</h2>
               <p>
@@ -141,12 +206,24 @@
             </div>
             <div class="actions hero-actions">
               <a class="primary magnetic" href="#projects"
-                >Explore my work <span aria-hidden="true">↘</span></a
+                >Explore my work
+                <span
+                  class="arrow-icon arrow-down"
+                  aria-hidden="true"
+                ></span></a
               ><a class="secondary" href="#contact"
-                >Get in touch <span aria-hidden="true">→</span></a
-              >
+                >Get in touch
+                <span class="arrow-icon arrow-right" aria-hidden="true"></span
+              ></a>
             </div>
           </div>
+          <a class="featured-overlay" href="#zertainity"
+            ><span class="status-dot"></span
+            ><span
+              ><small>Currently building</small
+              ><strong>Zertainity</strong></span
+            ><span class="arrow-icon arrow-up" aria-hidden="true"></span
+          ></a>
           <div class="hero-bottom">
             <a href="#projects" class="scroll-link"
               ><span class="scroll-indicator" aria-hidden="true"></span> Scroll
@@ -158,16 +235,22 @@
       <div class="tech-rail" aria-label="Technology stack">
         <div class="tech-track">
           <div class="tech-group">
-            <span>React</span><i>✳</i><span>TypeScript</span><i>✳</i
-            ><span>Python</span><i>✳</i><span>Supabase</span><i>✳</i
-            ><span>Cloudflare</span><i>✳</i><span>GitHub</span><i>✳</i
-            ><span>n8n</span><i>✳</i>
+            <span>React</span><i aria-hidden="true" class="rail-star"></i
+            ><span>TypeScript</span><i>✳</i><span>Python</span
+            ><i aria-hidden="true" class="rail-star"></i><span>Supabase</span
+            ><i>✳</i><span>Cloudflare</span
+            ><i aria-hidden="true" class="rail-star"></i><span>GitHub</span
+            ><i>✳</i><span>n8n</span
+            ><i aria-hidden="true" class="rail-star"></i>
           </div>
           <div class="tech-group" aria-hidden="true">
-            <span>React</span><i>✳</i><span>TypeScript</span><i>✳</i
-            ><span>Python</span><i>✳</i><span>Supabase</span><i>✳</i
-            ><span>Cloudflare</span><i>✳</i><span>GitHub</span><i>✳</i
-            ><span>n8n</span><i>✳</i>
+            <span>React</span><i aria-hidden="true" class="rail-star"></i
+            ><span>TypeScript</span><i>✳</i><span>Python</span
+            ><i aria-hidden="true" class="rail-star"></i><span>Supabase</span
+            ><i>✳</i><span>Cloudflare</span
+            ><i aria-hidden="true" class="rail-star"></i><span>GitHub</span
+            ><i>✳</i><span>n8n</span
+            ><i aria-hidden="true" class="rail-star"></i>
           </div>
         </div>
       </div>
@@ -184,7 +267,9 @@
         </div>
         <article id="zertainity" class="project-story">
           <div class="project-stage career-stage">
+            <div class="stage-type" aria-hidden="true">ZERTAINITY</div>
             <div class="stage-ambient"></div>
+            <div class="stage-spotlight" aria-hidden="true"></div>
             <div class="stage-label">
               <span>EDUCATION / CAREER GUIDANCE</span
               ><span>Product concept preview</span>
@@ -204,7 +289,12 @@
                 </div>
                 <div class="career-cards" aria-hidden="true">
                   <div class="career-node node-main">
-                    <b>↗</b><strong>Your interests</strong
+                    <b
+                      ><span
+                        class="arrow-icon arrow-up"
+                        aria-hidden="true"
+                      ></span></b
+                    ><strong>Your interests</strong
                     ><span>Technology &amp; business</span>
                   </div>
                   <div class="career-node">
@@ -219,7 +309,16 @@
               </div>
             </div>
             <div class="stage-float">
-              <span class="status-dot"></span> Explore your next chapter
+              <button class="stage-demo" type="button" data-demo="zertainity">
+                Try demo
+                <span
+                  class="arrow-icon arrow-down"
+                  aria-hidden="true"
+                ></span></button
+              ><a class="stage-live" href="https://www.zertainity.in/"
+                >Live site
+                <span class="arrow-icon arrow-up" aria-hidden="true"></span
+              ></a>
             </div>
           </div>
           <div class="project-content">
@@ -235,12 +334,17 @@
               </div>
               <div class="actions">
                 <a class="primary magnetic" href="https://www.zertainity.in/"
-                  >Visit Zertainity <span>↗</span></a
+                  >Visit Zertainity
+                  <span
+                    class="arrow-icon arrow-up"
+                    aria-hidden="true"
+                  ></span></a
                 ><a
                   class="secondary"
                   href="https://github.com/rdp12356/Zertainity"
-                  >Source <span>↗</span></a
-                >
+                  >Source
+                  <span class="arrow-icon arrow-up" aria-hidden="true"></span
+                ></a>
               </div>
             </div>
             <div class="demo-panel">
@@ -267,7 +371,9 @@
         </article>
         <article id="auratune" class="project-story">
           <div class="project-stage sound-stage">
+            <div class="stage-type" aria-hidden="true">AURATUNE</div>
             <div class="stage-ambient"></div>
+            <div class="stage-spotlight" aria-hidden="true"></div>
             <div class="stage-label">
               <span>AUDIO / FOCUS</span><span>Product concept preview</span>
             </div>
@@ -318,7 +424,16 @@
               </div>
             </div>
             <div class="stage-float">
-              <span class="status-dot"></span> Your space to concentrate
+              <button class="stage-demo" type="button" data-demo="auratune">
+                Try demo
+                <span
+                  class="arrow-icon arrow-down"
+                  aria-hidden="true"
+                ></span></button
+              ><a class="stage-live" href="https://aura-tune-inky.vercel.app/"
+                >Live site
+                <span class="arrow-icon arrow-up" aria-hidden="true"></span
+              ></a>
             </div>
           </div>
           <div class="project-content">
@@ -336,12 +451,17 @@
                 <a
                   class="primary magnetic"
                   href="https://aura-tune-inky.vercel.app/"
-                  >Visit AuraTune <span>↗</span></a
+                  >Visit AuraTune
+                  <span
+                    class="arrow-icon arrow-up"
+                    aria-hidden="true"
+                  ></span></a
                 ><a
                   class="secondary"
                   href="https://github.com/rdp12356/AuraTune"
-                  >Source <span>↗</span></a
-                >
+                  >Source
+                  <span class="arrow-icon arrow-up" aria-hidden="true"></span
+                ></a>
               </div>
             </div>
             <div class="demo-panel">
@@ -378,7 +498,8 @@
               tracker.
             </p>
             <button id="print" class="secondary">
-              Print profile / Save PDF <span>↗</span>
+              Print profile / Save PDF
+              <span class="arrow-icon arrow-up" aria-hidden="true"></span>
             </button>
           </div>
           <div class="terminal-wrap">
