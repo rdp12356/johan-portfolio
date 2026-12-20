@@ -905,3 +905,57 @@ h3,
     .actual-window iframe { height: min(72svh, 680px); min-height: 440px }
   }
 }
+
+@media screen {
+  .roll-mask { display:block; position:relative; overflow:hidden }
+  .roll-label { display:block; transition:transform .38s cubic-bezier(.2,.8,.18,1) }
+  .roll-label + .roll-label { position:absolute; inset:100% 0 auto; color:#d5ff60 }
+  .links a:is(:hover,:focus-visible) .roll-label { transform:translateY(-100%) }
+  .motion-ready .display.reveal { animation:none }
+  .rise-word {display:inline-block; transform-origin:left bottom}
+  .display em .rise-word {
+    background:linear-gradient(105deg,var(--muted) 30%,var(--blue) 47%,var(--text) 55%,var(--muted) 70%);
+    background-size:340% 100%; background-clip:text; color:transparent;
+    transition:background-position .9s cubic-bezier(.22,.65,.19,1)
+  }
+  .display:hover em .rise-word {background-position:100% 0}
+  .hero .name-stack .letter:hover {transform:none}
+  .hero .name-stack .letter:not(.dot):hover {color:#d5ff60}
+  .name-outline { -webkit-text-stroke:1.25px #edf1ff; }
+  .hero h1 .headline-line,.outline-line {translate:var(--drift,0px) 0}
+  .hero h1 .accent-name,.outline-line:last-child {translate:calc(var(--drift,0px) * -.32) 0}
+  .hero .name-stack .dot {text-shadow:0 0 24px #d5ff6040}
+  .sculpture-float {position:relative}
+  .sculpture-float::after {
+    content:'';position:absolute;inset:0;pointer-events:none;
+    mask:url('/hero-sculpture.webp') center/contain no-repeat;
+    background:linear-gradient(118deg, transparent 42%,#afbfff33 47%,#fff9 50%,#7caaff36 53%,transparent 58%) 110% center/300% 100%;
+    mix-blend-mode:screen;
+  }
+  .section-rule {transform-origin:left}
+  .tools h3,.service-icon,.tags span,.project-info h3,.repo-overview strong {
+    transition:transform .36s cubic-bezier(.2,.75,.18,1),color .25s,background .25s,border-color .25s
+  }
+  @media (prefers-reduced-motion:no-preference) {
+    html:not(.motion-paused) .hero.in-view-art .sculpture-float::after {animation:polish 7s ease-in-out infinite}
+    html:not(.motion-paused) .entered .section-rule {animation:draw-rule .85s ease-out backwards}
+    html:not(.motion-paused) .tech-rail:hover .tech-track {animation-play-state:paused}
+    html:not(.motion-paused) .tech-group span:hover {color:var(--blue)}
+    html:not(.motion-paused) .solutions details[open] .service-icon {transform:rotate(-8deg) scale(1.09)}
+    @media (hover:hover) and (pointer:fine) {
+      html:not(.motion-paused) .tools>div:hover h3 {transform:translateY(-4px);color:var(--blue)}
+      html:not(.motion-paused) .tags span:hover {transform:translateY(-3px);border-color:var(--blue);color:var(--text)}
+      html:not(.motion-paused) .project-story:has(.actual-window:hover) .project-info h3 {color:var(--blue);transform:translateX(5px)}
+    }
+  }
+  @keyframes polish {0%,50%{background-position:110% center}83%,100%{background-position:-10% center}}
+  @keyframes draw-rule {from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  @media (forced-colors:active) {.display em .rise-word {color:CanvasText}}
+}
+@media screen {
+  .outline-letter { color: #e3eaff38 }
+  .outline-line:last-child .outline-letter:last-child { color:#d5ff60; -webkit-text-stroke:0 }
+  .motion-paused .roll-label {transform:none!important}
+  .motion-paused .sculpture-float::after {display:none}
+  .motion-paused .display em .rise-word {background-position:0 0}
+}

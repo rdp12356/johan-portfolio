@@ -58,6 +58,16 @@ try {
         vec3 col=vec3(.025,.075,.19)*exp(-r*1.6)
           + band*mix(vec3(.035,.16,.42),vec3(.14,.49,.57),flow)
           + band2*vec3(.18,.12,.36)*(.45+.55*flow);
+        // Two fields of drifting pinpoints, rendered in the existing shader pass.
+        for(int i=0;i<2;i++){
+          float layer=float(i);
+          vec2 q=p*(11.0+layer*7.0)+vec2(time*.09,time*(.05+layer*.08));
+          vec2 cell=floor(q);
+          float seed=fract(sin(dot(mod(cell,64.0),vec2(12.31,37.1)))*435.7);
+          vec2 offset=.2+.6*vec2(seed,fract(seed*17.7));
+          float spark=1.0-smoothstep(.008,.065,length(fract(q)-offset));
+          col+=vec3(.65,.8,1.)*spark*step(.68,seed)*(.58+.42*sin(time*1.7+seed*84.));
+        }
         gl_FragColor=vec4(col,1.0);
       }`,
       ),
@@ -138,6 +148,7 @@ reduced.addEventListener('change', () => {
 document.addEventListener('visibilitychange', sync)
 new IntersectionObserver((entries) => {
   visible = entries[0].isIntersecting
+  canvas.closest(".hero").classList.toggle("in-view-art",visible)
   sync()
 }).observe(canvas)
 new ResizeObserver(() => {
@@ -174,6 +185,7 @@ let scrollFrame = 0
 function shift() {
   scrollFrame = 0
   if (paused) return
+  if (visible) hero.style.setProperty('--drift', Math.min(scrollY * .095, innerWidth * .04) + 'px')
   if (visible)
     sculpture.style.setProperty(
       '--scroll-shift',
@@ -374,3 +386,102 @@ function toggleLivePreview() {
   if (opening || document.activeElement === liveButtons[0]) control.focus({preventScroll:true})
 }
 for (const button of liveButtons) button.addEventListener('click', toggleLivePreview)
+
+// Keep the title and its outline in step, including on touch screens.
+const letters = [...hero.querySelectorAll('.letter')]
+const outlines = [...hero.querySelectorAll('.outline-letter')]
+const effects = new Set()
+function playEffect(el, frames, duration, delay = 0) {
+  if (paused || reduced.matches || !el.animate) return
+  const animation = el.animate(frames, {
+    duration, delay, easing: 'cubic-bezier(.22,.72,.23,1)', fill: 'backwards',
+  })
+  effects.add(animation)
+  animation.onfinish = animation.oncancel = () => effects.delete(animation)
+}
+function stopEffects() {
+  if (!paused) return
+  effects.forEach(effect => effect.cancel())
+  hero.style.removeProperty('--drift')
+}
+motion.addEventListener('click', stopEffects)
+reduced.addEventListener('change', stopEffects)
+let lastWave = -Infinity
+function wave(event) {
+  const hit = event.target.closest('.letter')
+  if (!hit || paused || performance.now() - lastWave < 145) return
+  lastWave = performance.now()
+  const origin = letters.indexOf(hit)
+  letters.forEach((letter, i) => {
+    if ((i < 5) !== (origin < 5)) return
+    const distance = Math.abs(i - origin)
+    const frames = [
+      {translate:'0 0',rotate:'0deg'},
+      {translate:'0 -' + (0.105 / (distance + 1)) + 'em',rotate:(i-origin)*.65+'deg',offset:.38},
+      {translate:'0 0',rotate:'0deg'},
+    ]
+    for (const item of [letter,outlines[i]]) playEffect(item, frames, 520, distance*52)
+  })
+}
+hero.addEventListener('pointerover',wave)
+hero.addEventListener('pointerdown',wave)
+
+// Roll each navigation label inside its original link hit area.
+for (const link of nav.querySelectorAll('a')) {
+  const label = document.createElement('span')
+  label.className = 'roll-label'
+  label.textContent = link.textContent
+  const duplicate = label.cloneNode(true)
+  duplicate.setAttribute('aria-hidden','true')
+  const mask = document.createElement('span')
+  mask.className = 'roll-mask'
+  mask.append(label,duplicate)
+  link.replaceChildren(mask)
+}
+activeNav()
+
+const entrances = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    if (!entry.isIntersecting) continue
+    const el = entry.target
+    entrances.unobserve(el)
+    if (el.matches('.display')) {
+      const words = el.querySelectorAll('.rise-word')
+      words.forEach((word,i) => playEffect(word, [
+        {opacity:.15,transform:'translateY(.55em) rotate(4deg)',clipPath:'inset(0 0 90% 0)'},
+        {opacity:1,transform:'none',clipPath:'inset(-15% -12% -25% -12%)'},
+      ],690,i*72))
+    } else {
+      playEffect(el,[{opacity:.32,translate:'0 26px',scale:'.975'},{opacity:1,translate:'0 0',scale:'1'}],580,el.matches('.tools > div') ? [...el.parentElement.children].indexOf(el)*72 : 0)
+    }
+  }
+},{threshold:.08})
+for (const title of document.querySelectorAll('.display')) {
+  const walker = document.createTreeWalker(title,NodeFilter.SHOW_TEXT)
+  const nodes = []
+  while (walker.nextNode()) nodes.push(walker.currentNode)
+  for (const node of nodes) {
+    node.replaceWith(...node.textContent.split(/(\s+)/).map(token => {
+      if (!token.trim()) return token
+      const span = document.createElement('span')
+      span.className = 'rise-word'
+      span.textContent = token
+      return span
+    }))
+  }
+  entrances.observe(title)
+}
+document.querySelectorAll('.tools > div,.solutions details,.project-info,.repo-overview,.demo-panel,.terminal-wrap').forEach(el=>entrances.observe(el))
+document.addEventListener('pointerdown',event=>{
+  const target = event.target.closest('button,.primary,.secondary,.tools > div,summary,.featured-overlay')
+  if (!target || event.button !== 0) return
+  playEffect(target,[{scale:'1'},{scale:'.956',offset:.3},{scale:'1'}],320)
+})
+document.querySelectorAll('main details').forEach(details=>{
+  details.addEventListener('toggle',()=>{
+    if (!details.open) return
+    for(const child of details.querySelectorAll(':scope > :not(summary)')) {
+      playEffect(child,[{opacity:.25,translate:'0 -7px'},{opacity:1,translate:'0 0'}],340)
+    }
+  })
+})
