@@ -39,33 +39,12 @@ function progress() {
       link.setAttribute('aria-current', 'location')
     else link.removeAttribute('aria-current')
   }
-  $('progress').value =
+  $('header progress').value =
     (100 * scrollY) / Math.max(1, root.scrollHeight - innerHeight)
 }
 addEventListener('scroll', progress, { passive: true })
 new ResizeObserver(progress).observe(document.body)
 
-// Project line art
-function draw(id, d, color, width) {
-  const path = document.createElementNS('http://www.w3.org/2000/svg', 'path')
-  for (const [key, value] of Object.entries({
-    d,
-    stroke: color,
-    'stroke-width': width,
-    fill: 'none',
-  }))
-    path.setAttribute(key, value)
-  $('#' + id).append(path)
-}
-for (let i = -16; i <= 16; i++) {
-  draw(
-    'paths',
-    `M0 ${90 + i * 2}C170 ${-12 + i * 4} 170 ${195 + i * 3} 400 ${90 + i * 6}`,
-    '#a3f6c5',
-    1.2,
-  )
-  draw('waves', `M0 90Q70 ${90 + i * 6} 130 90T260 90T400 90`, '#ebb8ff', 1)
-}
 $('#interest').onchange = (e) =>
   ($('#path').textContent = [
     'Compare BCA and computer science. Try building a one-page expense tracker.',
@@ -228,6 +207,31 @@ async function load() {
     if (!Array.isArray(data) || data.some((r) => typeof r?.name !== 'string'))
       throw Error()
     repos = data
+    $('#repo-count').textContent = repos.length
+    const counts = new Map()
+    for (const repo of repos)
+      if (repo.language)
+        counts.set(repo.language, (counts.get(repo.language) || 0) + 1)
+    $('#lang-count').textContent = counts.size
+    $('#star-count').textContent = repos.reduce(
+      (n, r) => n + (Number(r.stargazers_count) || 0),
+      0,
+    )
+    const chart = $('#language-chart')
+    chart.replaceChildren()
+    for (const [lang, count] of [...counts]
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 6)) {
+      const row = document.createElement('div'),
+        label = document.createElement('span'),
+        bar = document.createElement('progress')
+      label.textContent = lang + ' · ' + count
+      bar.value = count
+      bar.max = repos.length
+      bar.setAttribute('aria-label', lang + ' repositories')
+      row.append(label, bar)
+      chart.append(row)
+    }
     for (const lang of [
       ...new Set(repos.map((r) => r.language).filter(Boolean)),
     ].sort())

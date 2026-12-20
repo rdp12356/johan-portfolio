@@ -77,6 +77,7 @@
     </script>
 
     <link rel="stylesheet" href="/src/coast.css" />
+    <link rel="stylesheet" href="/src/studio.css" />
   </head>
   <body>
     <a class="skip" href="#projects">Skip to projects</a>
@@ -97,15 +98,21 @@
           ⚡ LV 1
         </button>
         <button id="theme" aria-label="Toggle theme">☼</button>
-        <button id="menu" aria-haspopup="dialog">Menu <kbd>Ctrl K</kbd></button>
+        <button id="menu" aria-haspopup="dialog">
+          <span class="menu-icon" aria-hidden="true">⌕</span> Menu
+          <kbd>Ctrl K</kbd>
+        </button>
       </nav>
       <progress aria-label="Page progress" value="0" max="100"></progress>
     </header>
     <main>
       <section id="home">
+        <div class="hero-atmosphere" aria-hidden="true">
+          <canvas id="aurora"></canvas>
+        </div>
         <div class="intro">
-          <small>Kochi, Kerala · India</small>
-          <h1>Johan Manoj</h1>
+          <small class="location"><i></i> Kochi, Kerala · India</small>
+          <h1>Johan<br /><span>Manoj.</span></h1>
           <h3>I build web apps and automate everyday tasks.</h3>
           <p>
             I’m a Class 12 commerce student. I started Zertainity to help other
@@ -113,32 +120,41 @@
             step.
           </p>
           <div class="actions">
-            <a class="primary" href="#projects">View Projects ↓</a
+            <a class="primary" href="#projects">View Projects</a
             ><a class="secondary" href="#contact">Contact Me</a>
           </div>
           <div class="building">
             <i></i> Currently building <a href="#zertainity">Zertainity</a>
           </div>
         </div>
-        <div class="terminal">
-          <div class="bar">
-            <em></em><em></em><em></em><strong>johan@kochi</strong
-            ><time>IST</time>
-          </div>
-          <div class="screen">
-            <div><b>~ $</b> <span id="command">whoami</span><u></u></div>
-            <div id="readout" aria-live="polite">
-              <code>name</code> Johan Manoj<br /><code>role</code> Student
-              developer<br /><code>focus</code> AI &amp; cloud automation<br /><code
-                >project</code
-              >
-              Zertainity
+        <div class="hero-console">
+          <div class="terminal depth-card">
+            <div class="bar">
+              <em></em><em></em><em></em><strong>johan@kochi</strong
+              ><time>IST</time>
+            </div>
+            <div class="screen">
+              <div><b>~ $</b> <span id="command">whoami</span><u></u></div>
+              <div id="readout" aria-live="polite">
+                <code>name</code> Johan Manoj<br /><code>role</code> Student
+                developer<br /><code>focus</code> AI &amp; cloud automation<br /><code
+                  >project</code
+                >
+                Zertainity
+              </div>
+            </div>
+            <div class="tabs">
+              <button aria-pressed="true">whoami</button
+              ><button aria-pressed="false">stack</button
+              ><button aria-pressed="false">projects</button>
             </div>
           </div>
-          <div class="tabs">
-            <button aria-pressed="true">whoami</button
-            ><button aria-pressed="false">stack</button
-            ><button aria-pressed="false">projects</button>
+          <div class="console-footer">
+            <div>
+              <small>Interactive terminal</small
+              ><span>Choose a command above</span>
+            </div>
+            <button id="motion" aria-pressed="false">Pause motion</button>
           </div>
         </div>
         <div class="tech">
@@ -248,13 +264,31 @@
       </section>
       <section id="projects">
         <small>Portfolio</small>
-        <h2>Selected work</h2>
+        <div class="section-heading">
+          <h2>Selected work</h2>
+          <span>Explore the projects and try a small demo.</span>
+        </div>
         <div class="grid">
-          <article id="zertainity">
+          <article id="zertainity" class="depth-card">
             <div class="poster paths">
-              <svg viewBox="0 0 400 180" aria-hidden="true">
-                <g id="paths"></g>
-              </svg>
+              <div class="product-window">
+                <div class="product-top">
+                  <span class="product-brand">Zertainity</span
+                  ><span>Career explorer</span>
+                </div>
+                <div class="path-demo">
+                  <div class="path-copy">
+                    <small>Your next step</small
+                    ><strong>Find your<br />direction.</strong
+                    ><span>Explore interests →</span>
+                  </div>
+                  <div class="path-visual">
+                    <div>Interests</div>
+                    <div>Skills</div>
+                    <div>Study options</div>
+                  </div>
+                </div>
+              </div>
             </div>
             <h3>Zertainity</h3>
             <p>
@@ -285,11 +319,34 @@
               ><a href="https://github.com/rdp12356/Zertainity">Source →</a>
             </div>
           </article>
-          <article id="auratune">
+          <article id="auratune" class="depth-card">
             <div class="poster waves">
-              <svg viewBox="0 0 400 180" aria-hidden="true">
-                <g id="waves"></g>
-              </svg>
+              <div class="product-window">
+                <div class="product-top">
+                  <span class="product-brand">AuraTune</span
+                  ><span>Focus room</span>
+                </div>
+                <div class="audio-demo">
+                  <div class="audio-disc"></div>
+                  <div>
+                    <small>Focus session</small
+                    ><strong>Quiet your mind.</strong>
+                    <div class="mini-wave" aria-hidden="true">
+                      <i style="--h: 10px"></i><i style="--h: 27px"></i
+                      ><i style="--h: 13px"></i><i style="--h: 30px"></i
+                      ><i style="--h: 16px"></i><i style="--h: 33px"></i
+                      ><i style="--h: 19px"></i><i style="--h: 36px"></i
+                      ><i style="--h: 22px"></i><i style="--h: 39px"></i
+                      ><i style="--h: 25px"></i><i style="--h: 11px"></i
+                      ><i style="--h: 28px"></i><i style="--h: 14px"></i
+                      ><i style="--h: 31px"></i><i style="--h: 17px"></i
+                      ><i style="--h: 34px"></i><i style="--h: 20px"></i
+                      ><i style="--h: 37px"></i>
+                    </div>
+                    <span>05:00 · Silent timer</span>
+                  </div>
+                </div>
+              </div>
             </div>
             <h3>AuraTune</h3>
             <p>
@@ -391,6 +448,16 @@
         <small>GitHub</small>
         <h2>Public repositories</h2>
         <p>Search up to 100 recently updated public repositories.</p>
+        <div class="repo-overview" aria-label="Repository overview">
+          <div>
+            <span>Repositories in view</span><strong id="repo-count">—</strong>
+          </div>
+          <div><span>Languages</span><strong id="lang-count">—</strong></div>
+          <div>
+            <span>Stars in view</span><strong id="star-count">—</strong>
+          </div>
+        </div>
+        <div id="language-chart" aria-label="Repository languages"></div>
         <div class="actions">
           <input
             type="search"
@@ -460,5 +527,6 @@
       <div id="results"></div>
     </dialog>
     <script type="module" src="/src/coast.js"></script>
+    <script type="module" src="/src/studio.js"></script>
   </body>
 </html>
