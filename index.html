@@ -79,7 +79,7 @@
     <link
       rel="preload"
       as="image"
-      href="/hero-orbit.webp"
+      href="/johan-outdoors.webp"
       fetchpriority="high"
     />
     <link
@@ -98,6 +98,7 @@
     />
     <link rel="stylesheet" href="/src/cinematic.css" />
     <link rel="stylesheet" href="/src/motion-plus.css" />
+    <link rel="stylesheet" href="/src/portrait-motion.css" />
   </head>
   <body>
     <a class="skip" href="#projects">Skip to projects</a>
@@ -141,11 +142,18 @@
                 alt=""
                 width="1100"
                 height="1100"
-                fetchpriority="high"
+                fetchpriority="auto"
                 decoding="async"
               />
             </div>
           </div>
+          <figure class="hero-portrait" aria-label="Photograph of Johan Manoj">
+            <div class="hero-photo-frame">
+              <img src="/johan-outdoors.webp" alt="Johan Manoj standing outdoors in a blue shirt" width="745" height="1120" fetchpriority="high" decoding="async" />
+              <div class="photo-glint" aria-hidden="true"></div>
+            </div>
+            <a class="portrait-link" href="#about">Meet Johan <span class="arrow-icon arrow-down" aria-hidden="true"></span></a>
+          </figure>
           <div class="hero-meta">
             <span class="location"><i></i> KOCHI, KERALA, INDIA</span
             ><span
@@ -400,7 +408,7 @@
       <section id="about" class="wrap">
         <div class="eyebrow">About <span class="section-rule"></span></div>
         <div class="about-layout">
-          <div>
+          <div class="about-copy">
             <h2 class="display">Commerce<br />meets <em>code.</em></h2>
             <p class="large-copy">
               I’m a Class 12 commerce student in Kochi who likes figuring out
@@ -417,6 +425,23 @@
               <span class="arrow-icon arrow-up" aria-hidden="true"></span>
             </button>
           </div>
+          <figure class="portrait-gallery" data-active-photo="portrait" aria-label="Photos of Johan Manoj">
+            <div class="portrait-stack">
+              <div class="portrait-card portrait-back">
+                <img src="/johan-outdoors.webp" alt="Johan Manoj outdoors in a blue shirt" width="745" height="1120" loading="lazy" decoding="async" />
+              </div>
+              <div class="portrait-card portrait-front">
+                <img src="/johan-portrait.webp" alt="Portrait of Johan Manoj with yellow flowers in the background" width="720" height="831" loading="lazy" decoding="async" />
+              </div>
+            </div>
+            <figcaption class="portrait-controls">
+              <span>Johan Manoj</span>
+              <div role="group" aria-label="Choose a photograph" hidden>
+                <button type="button" data-photo="portrait" aria-pressed="true">Portrait</button>
+                <button type="button" data-photo="outdoors" aria-pressed="false">Outdoors</button>
+              </div>
+            </figcaption>
+          </figure>
           <div class="terminal-wrap">
             <div class="terminal depth-card">
               <div class="bar">
@@ -623,6 +648,8 @@
     </dialog>
 
     <script type="module" src="/src/coast.js"></script>
+    <button type="button" id="back-to-top" aria-label="Back to top" hidden><span class="arrow-icon arrow-up" aria-hidden="true"></span></button>
     <script type="module" src="/src/cinematic.js"></script>
+    <script type="module" src="/src/portrait-motion.js"></script>
   </body>
 </html>

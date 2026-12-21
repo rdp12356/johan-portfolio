@@ -1,0 +1,320 @@
+/* The visitor's own photographs become the hero and the About story. */
+@media screen {
+  .hero .sculpture-layer {
+    z-index: 1;
+    right: -16%;
+    top: 9%;
+    width: min(66vw, 940px);
+    opacity: .72;
+  }
+  .hero-portrait {
+    position: absolute;
+    z-index: 2;
+    margin: 0;
+    top: 15%;
+    right: 4%;
+    width: min(38%, 485px);
+    height: min(70%, 650px);
+    perspective: 1100px;
+    isolation: isolate;
+  }
+  .hero-photo-frame {
+    position: absolute;
+    inset: 0;
+    isolation: isolate;
+    overflow: hidden;
+    border: 1px solid #e5e9ff52;
+    border-radius: 240px 240px 18px 18px;
+    background: #19243b;
+    box-shadow: 0 30px 95px #080b1baf, 0 0 50px #8598ff12;
+    transform: translate3d(0,var(--photo-scroll,0px),0) rotateX(var(--photo-rx,0deg)) rotateY(var(--photo-ry,0deg));
+    transition: transform .22s ease-out, box-shadow .6s, border-color .4s;
+  }
+  .hero-photo-frame::after {
+    content: '';
+    position: absolute;
+    pointer-events: none;
+    inset: 0;
+    background: linear-gradient(0deg,#08090ded,transparent 37%),linear-gradient(90deg,#10152d24,transparent 45%,#08090d16);
+  }
+  .hero-photo-frame img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center 34%;
+    transform: scale(1.045) translate3d(var(--photo-x,0px),var(--photo-y,0px),0);
+    transition: transform .26s cubic-bezier(.22,.75,.25,1);
+  }
+  .photo-glint {
+    position: absolute;
+    pointer-events: none;
+    z-index: 2;
+    inset: 0;
+    background: radial-gradient(circle 180px at var(--photo-light-x,60%) var(--photo-light-y,30%),#ffffff18,transparent 95%);
+    mix-blend-mode: screen;
+  }
+  .portrait-link {
+    position: absolute;
+    z-index: 3;
+    bottom: 22px;
+    right: 20px;
+    display: inline-flex;
+    gap: 12px;
+    align-items: center;
+    color: #f7f7ff;
+    background: #08090d99;
+    border-radius: 7px;
+    border: 1px solid #ffffff3b;
+    padding: 10px 12px;
+    font-size: 12px;
+    font-weight: 650;
+    backdrop-filter: blur(8px);
+  }
+  .portrait-link:hover, .portrait-link:focus-visible {background:#d5ff60;color:#15180e;border-color:#d5ff60}
+  .hero-copy {z-index: 3;pointer-events:none}
+  .hero-copy .letter,.hero-copy .hero-under,.hero-copy .hero-actions {pointer-events:auto}
+  .hero .name-stack {font-size:clamp(82px,12.9vw,184px);letter-spacing:-.065em}
+  .hero .hero-under {max-width:min(610px,100%)}
+  .hero .name-outline {opacity:.55;}
+  .hero .featured-overlay {right:0;bottom:10%;transform:translateX(0);z-index:5;}
+  .hero .featured-overlay:hover {transform:translateY(-5px)}
+  .hero .hero-grid {opacity:.88}
+  .hero-photo-frame:hover {border-color:#cbd8ff99;box-shadow:0 26px 90px #09102bc7,0 0 30px #8a9aff26;}
+  .motion-ready:not(.motion-paused) .hero-photo-frame.photo-loaded {animation:portrait-curtain 1.2s cubic-bezier(.22,.8,.22,1) backwards;}
+  .motion-ready:not(.motion-paused) .hero-portrait .portrait-link {animation:portrait-link-in .7s .55s backwards;}
+  @keyframes portrait-curtain {
+    from {clip-path:inset(100% 0 0 0 round 240px 240px 18px 18px);opacity:.2;scale:.94}
+    to {clip-path:inset(0 0 0 0 round 240px 240px 18px 18px);opacity:1;scale:1}
+  }
+  @keyframes portrait-link-in {from{opacity:0;translate:0 14px}to{opacity:1;translate:none}}
+
+  /* Portraits are layered in the About section. The controls exchange them. */
+  .about-layout {
+    grid-template-columns: minmax(0,1.15fr) minmax(0,.92fr);
+    grid-template-areas: 'story photos' 'terminal photos';
+    align-items: start;
+    gap: 32px 7%;
+  }
+  .about-copy {grid-area:story;}
+  .about-layout .terminal-wrap {grid-area:terminal}
+  .portrait-gallery {
+    grid-area:photos;
+    margin:0;
+    min-width:0;
+    position: sticky;
+    top:104px;
+    align-self:start;
+    padding:18px 8px 0 0;
+    perspective:1000px;
+  }
+  .portrait-stack {
+    position:relative;
+    aspect-ratio:.87;
+    isolation:isolate;
+    margin:0 3% 0 0;
+  }
+  .portrait-card {
+    position:absolute;
+    overflow:hidden;
+    border:1px solid #aeb7db61;
+    border-radius:14px;
+    box-shadow:0 28px 65px #0004;
+    background:var(--panel2);
+    transition:transform .78s cubic-bezier(.22,.8,.2,1),filter .7s,box-shadow .5s;
+    backface-visibility:hidden;
+    will-change:auto;
+  }
+  .portrait-card img {
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+    transform:scale(1.035) translate3d(var(--gallery-x,0px),var(--gallery-y,0px),0);
+    transition:transform .35s cubic-bezier(.2,.7,.2,1);
+  }
+  .portrait-front {
+    inset: 2% 19% 4% 0;
+    z-index:2;
+    transform:translate3d(0,var(--front-scroll,0px),0) rotate(-4deg);
+  }
+  .portrait-front img {object-position:50% 35%}
+  .portrait-back {
+    inset: 7% 0 8% 25%;
+    z-index:1;
+    transform:translate3d(0,var(--back-scroll,0px),0) rotate(8deg);
+    filter:brightness(.77) saturate(.88);
+  }
+  .portrait-back img {object-position:50% 40%}
+  .portrait-gallery[data-active-photo="outdoors"] .portrait-back {
+    z-index:3;
+    transform:translate3d(-12%,var(--front-scroll,0px),0) rotate(-3deg) scale(1.04);
+    filter:none;
+  }
+  .portrait-gallery[data-active-photo="outdoors"] .portrait-front {
+    z-index:1;
+    transform:translate3d(18%,var(--back-scroll,0px),0) rotate(8deg) scale(.92);
+    filter:brightness(.76) saturate(.88);
+  }
+  .portrait-controls {
+    margin:22px 0 0;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    color:var(--text);
+    font-family:'Space Grotesk',system-ui,sans-serif;
+    font-size:13px;
+  }
+  .portrait-controls>span {font-weight:650}
+  .portrait-controls>div {
+    display:flex;
+    align-items:center;
+    gap:3px;
+    background:var(--panel);
+    padding:3px;
+    border:1px solid var(--line);
+    border-radius:8px;
+  }
+  .portrait-controls button {
+    font:600 11px Manrope,system-ui,sans-serif;
+    padding:7px 11px;
+    min-height:36px;
+    border:1px solid transparent;
+    border-radius:5px;
+    background:transparent;
+    color:var(--muted);
+    white-space:nowrap;
+  }
+  .portrait-controls button[aria-pressed=true] {color:#161d0a;background:#d5ff60;border-color:#d5ff60;}
+  .portrait-controls button:hover:not([aria-pressed=true]) {color:var(--text);border-color:var(--line)}
+  .portrait-gallery:focus-within .portrait-card {box-shadow:0 22px 60px #727eff2c}
+  .portrait-gallery.is-entering .portrait-front {animation:photo-unfold .92s cubic-bezier(.22,.78,.2,1) both}
+  .portrait-gallery.is-entering .portrait-back {animation:photo-unfold .92s .1s cubic-bezier(.22,.78,.2,1) both}
+  @keyframes photo-unfold {from{opacity:.15;scale:.86;clip-path:inset(85% 0 0 0 round 14px)}to{opacity:1;scale:1;clip-path:inset(0 round 14px)}}
+
+  /* Section movement follows actual scrolling. Content is never gated by it. */
+  .display .rise-word {translate:0 var(--word-drift,0px);transition:translate .15s ease-out, color .25s,background-position .9s}
+  .project-stage {--stage-enter:1;}
+  .project-stage .stage-ambient {transform:scale(calc(1.01 + var(--stage-travel,0)*.07));transition:transform .18s ease-out}
+  .project-stage .actual-window {transform-origin:50% 65%;}
+  .project-stage.in-view .actual-window:not(.is-interactive) {scale:calc(.965 + var(--stage-enter,1) * .035);}
+  .project-stage .actual-window {transition:transform .32s cubic-bezier(.22,.75,.22,1),scale .25s,box-shadow .4s}
+  .project-stage .actual-window.is-interactive {scale:1!important}
+  .project-story .project-info h3 {text-decoration-skip-ink:auto}
+  .stage-type {opacity:.62}
+  .project-stage .stage-spotlight {mix-blend-mode:soft-light}
+  .project-stage .actual-window:focus-visible {outline:2px solid #d5ff60;outline-offset:5px}
+  .project-stage .actual-window .preview-toolbar {transition:background .35s}
+  .project-stage:hover .preview-toolbar {background:#191e2b}
+  @media(hover:hover) and (pointer:fine) {
+    .tools>div,.solutions details,.repo-overview>div,#repos a,.timeline article {transition:transform .3s cubic-bezier(.2,.75,.2,1),border-color .3s,background .3s}
+    .tools>div:hover {transform:translateY(-5px) scale(1.013)}
+    .solutions details:hover {transform:translateX(5px)}
+    #repos a:hover {transform:translateY(-3px)}
+    .timeline article:hover {transform:translateX(5px)}
+    .timeline article:hover h3 {color:var(--blue)}
+    .portrait-gallery:hover .portrait-card img {scale:1.015}
+    .hero .letter:hover {text-shadow:0 0 32px #b5c1ff55}
+  }
+
+  /* A progress line animates through the real experience timeline. */
+  .timeline {position:relative;padding-left:26px}
+  .timeline::before,.timeline::after {content:'';position:absolute;left:3px;top:8px;bottom:0;width:1px;pointer-events:none}
+  .timeline::before {background:var(--line)}
+  .timeline::after {background:linear-gradient(var(--blue),#b2d24c);transform-origin:top;transform:scaleY(var(--timeline-progress,1));box-shadow:0 0 8px #94a4ff55}
+  .timeline article {position:relative}
+  .timeline article::before {content:'';position:absolute;z-index:1;left:-26px;top:31px;width:7px;height:7px;border-radius:50%;background:var(--panel);border:1px solid var(--blue);transition:background .25s,box-shadow .25s}
+  .timeline article.is-passed::before {background:var(--blue);box-shadow:0 0 12px #939eff88}
+
+  #back-to-top {
+    position:fixed;
+    right:clamp(12px,2vw,28px);
+    bottom:max(16px,env(safe-area-inset-bottom));
+    z-index:20;
+    width:44px;height:44px;
+    display:grid;place-items:center;
+    background:var(--panel);
+    color:var(--text);
+    border:1px solid var(--line);
+    box-shadow:0 10px 36px #0003;
+    border-radius:12px;
+    opacity:0;translate:0 10px;pointer-events:none;
+    transition:translate .25s,opacity .25s,border-color .25s,background .25s;
+  }
+  #back-to-top.visible {opacity:1;translate:none;pointer-events:auto}
+  #back-to-top .arrow-icon {rotate:-90deg}
+  #back-to-top:hover {background:#d5ff60;color:#14180d;border-color:#d5ff60}
+  html.scrolled header nav {box-shadow:0 10px 32px #0003}
+  .motion-paused .hero-photo-frame,.motion-paused .hero-photo-frame img {transform:none!important}
+  .motion-paused .project-stage .actual-window {scale:1!important}
+  .motion-paused .display .rise-word {translate:none!important}
+  .motion-paused .timeline::after {transform:scaleY(1)}
+  .motion-paused .portrait-card img {transform:none!important;scale:1!important}
+  .motion-paused .portrait-front {transform:rotate(-4deg)}
+  .motion-paused .portrait-back {transform:rotate(8deg)}
+  .motion-paused .portrait-gallery[data-active-photo="outdoors"] .portrait-back {transform:translateX(-12%) rotate(-3deg) scale(1.04)}
+  .motion-paused .portrait-gallery[data-active-photo="outdoors"] .portrait-front {transform:translateX(18%) rotate(8deg) scale(.92)}
+  @media(max-width: 960px) {
+    .hero-portrait {right:1%;width:42%;height:62%;top:19%}
+    .hero .name-stack {font-size:clamp(80px,13.8vw,147px)}
+    .hero-copy {max-width:70%}
+    .hero .hero-under {max-width:80%;display:grid;grid-template-columns:1fr;gap:12px}
+    .hero .featured-overlay {right:0;bottom:10%}
+    .portrait-gallery {position:relative;top:0}
+    .about-layout {gap:28px 5%;}
+    .portrait-controls {flex-wrap:wrap;}
+  }
+  @media(max-width: 660px) {
+    .hero .sculpture-layer {width:115%;right:-37%;top:8%;opacity:.46}
+    .hero-portrait {top:112px;right:0;width:min(80%,330px);height:clamp(230px,42svh,365px);}
+    .hero-photo-frame {border-radius:160px 160px 12px 12px;}
+    .hero-photo-frame img {object-position:50% 29%}
+    .hero-photo-frame::after {background:linear-gradient(0deg,#08090df0,transparent 43%)}
+    .portrait-link {bottom:18px;right:10px;padding:7px 9px;font-size:10px;min-height:32px}
+    .hero-copy {padding-top:clamp(194px,31svh,285px);padding-bottom:14px;max-width:100%;width:100%}
+    .hero .name-stack {font-size:clamp(64px,18.4vw,105px);margin-bottom:20px}
+    .hero .hero-under {max-width:100%;display:block}
+    .hero .featured-overlay {display:none}
+    .hero-bottom {margin-top:16px}
+    .about-layout {grid-template-columns:1fr;grid-template-areas:'story' 'photos' 'terminal';gap:26px}
+    .portrait-gallery {width:min(100%,440px);margin:auto;padding:8px 6px 0}
+    .portrait-stack {aspect-ratio:.95;margin-right:4%}
+    .portrait-controls {margin-top:15px;font-size:12px;padding-right:44px}
+    .portrait-controls button {padding-inline:10px}
+    .timeline {padding-left:20px}
+    .timeline article::before {left:-20px;top:27px}
+    #back-to-top {width:40px;height:40px;right:10px;bottom:12px}
+    @keyframes portrait-curtain {
+      from{clip-path:inset(100% 0 0 0 round 160px 160px 12px 12px);opacity:.2;scale:.95}
+      to{clip-path:inset(0 round 160px 160px 12px 12px);opacity:1;scale:1}
+    }
+  }
+  @media(max-width: 365px) {
+    .portrait-link {bottom:84px;}
+  }
+  /* Reveal real project previews once; do not cover interactive demos. */
+  .project-revealing .actual-window:not(.is-interactive) {
+    animation:stage-unveil .78s cubic-bezier(.22,.75,.25,1) both;
+  }
+  @keyframes stage-unveil {
+    from {clip-path:inset(12% 4% 18% 4% round 12px);opacity:.35}
+    to {clip-path:inset(0 0 0 0 round 12px);opacity:1}
+  }
+  html.motion-ready .hero:not(.in-view-art) .sculpture-float,
+  html.motion-ready .hero:not(.in-view-art) .role-cycle>span,
+  html.motion-ready .hero:not(.in-view-art) .accent-name {animation-play-state:paused}
+  /* Native viewport transition, with an immediate fallback in older browsers. */
+  html.theme-wipe::view-transition-old(root),
+  html.theme-wipe::view-transition-new(root) {animation:none;mix-blend-mode:normal}
+  html.theme-wipe::view-transition-new(root) {animation:theme-ripple .58s cubic-bezier(.22,.75,.25,1)}
+  @keyframes theme-ripple {
+    from {clip-path:circle(0 at var(--theme-x) var(--theme-y))}
+    to {clip-path:circle(var(--theme-radius) at var(--theme-x) var(--theme-y))}
+  }
+  @media (prefers-reduced-motion:reduce) {
+    .hero-photo-frame,.hero-photo-frame img,.display .rise-word,.project-stage .actual-window {animation:none!important;transition:none!important;translate:none!important;scale:1!important}
+    .portrait-card,.portrait-card img,#back-to-top {transition:none!important;animation:none!important}
+  }
+}
+@media print { .hero-portrait,.portrait-gallery,#back-to-top { display:none!important } .about-layout {display:block} }

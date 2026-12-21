@@ -15,7 +15,31 @@ try {
 } catch {
   theme(false)
 }
-on('theme', () => theme(!root.classList.contains('light')))
+let themeChanging = false
+on('theme', (event) => {
+  if (themeChanging) return
+  const light = !root.classList.contains('light')
+  if (!document.startViewTransition || root.classList.contains('motion-paused') || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    theme(light)
+    return
+  }
+  const rect = event.currentTarget.getBoundingClientRect()
+  const x = event.detail ? event.clientX : rect.left + rect.width / 2
+  const y = event.detail ? event.clientY : rect.top + rect.height / 2
+  root.style.setProperty('--theme-x', x + 'px')
+  root.style.setProperty('--theme-y', y + 'px')
+  root.style.setProperty('--theme-radius', Math.hypot(Math.max(x, innerWidth-x), Math.max(y, innerHeight-y)) + 'px')
+  root.classList.add('theme-wipe')
+  themeChanging = true
+  const transition = document.startViewTransition(() => theme(light))
+  const cleanup = () => {
+    themeChanging = false
+    root.classList.remove('theme-wipe')
+    for(const name of ['--theme-x','--theme-y','--theme-radius']) root.style.removeProperty(name)
+  }
+  transition.ready.catch(() => {})
+  transition.finished.then(cleanup, cleanup)
+})
 const clock = new Intl.DateTimeFormat('en-GB', {
   timeZone: 'Asia/Kolkata',
   hour: '2-digit',
